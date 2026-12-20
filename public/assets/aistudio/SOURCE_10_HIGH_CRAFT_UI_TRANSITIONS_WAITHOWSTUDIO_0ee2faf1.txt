@@ -1,0 +1,35 @@
+10 HIGH-CRAFT UI TRANSITION PROMPTS — WAIT HOW STUDIO (@waithowstudio)
+Paste straight into Cursor, Claude, or v0:
+
+01. Toggle Squash:
+"Build a spring-physics toggle switch where the circular knob stretches horizontally into a pill while sliding across the track, then squashes back into a crisp circle on landing."
+
+02. Hold to Confirm:
+"Create a destructive 'Hold to delete' button with a smooth left-to-right progress fill while pressed; if released before 100%, drain the fill smoothly back to 0%."
+
+03. Magnetic Button:
+"Add a magnetic hover effect to this primary CTA button so the button body subtly leans toward the cursor while the inner text label translates slightly further for 2-layer parallax."
+
+04. Tab Pill Glide:
+"Animate the active segmented tab indicator so the leading edge accelerates and stretches forward first while the trailing edge catches up with spring easing."
+
+05. Skeleton Handoff:
+"Replace the instant skeleton-to-content swap with a directional shimmer mask where the moving highlight wave itself progressively reveals the live card underneath."
+
+06. Button to Progress:
+"Morph the 'Upload' pill button vertically into a sleek horizontal progress bar with a live 0–100% fill counter, then smoothly morph it back into an 'Open file' pill on completion."
+
+07. Origin-Aware Menu:
+"Set CSS transform-origin to the exact corner of the trigger button so the dropdown menu scales smoothly out of the clicked button and collapses back into it."
+
+08. Search Expand:
+"Start as a compact magnifying-glass button that unrolls smoothly into a full pill search input with a shortcut badge while sliding the icon neatly to the left edge."
+
+09. Velocity Tilt:
+"Attach a floating value tooltip bubble above the slider thumb that dynamically tilts/rotates proportionally to horizontal drag velocity and springs upright when movement stops."
+
+10. Liquid Heart:
+"Animate the favorite heart icon so clicking fills the outline from bottom to top like liquid in a glass, complete with a subtle sloshing wave before settling solid."
+
+---
+Explore Wait How Studio -> https://waithowstudio.com

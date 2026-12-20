@@ -1,0 +1,623 @@
+ANAMOL AUTOMATION COMPLETE PRODUCT VISION & SIX-PHASE MASTER DEVELOPMENT
+SPECIFICATION Version: 1.0 Date: 20 December 2026
+
+======================================================================
+DOCUMENT PURPOSE
+======================================================================
+
+This document describes the complete ANAMOL AUTOMATION idea, product
+requirements, design identity, technical expectations, safety rules, and
+the six-phase development roadmap. Give this file to an AI coding agent
+or development team so they can understand what the product is supposed
+to become and continue implementation in a controlled way.
+
+IMPORTANT NAMING RULE: The final application name is exactly:
+
+ANAMOL AUTOMATION
+
+The old name “ANAMOL AUTO CLICKER” must not appear in user-facing
+branding, app title, splash screen, settings, documentation, or APK
+display name. Use the subtitle:
+
+Advanced Android Automation Platform
+
+This is one continuous Android project, not six separate apps. Phases
+1-3 form the original foundation. Phases 4-6 extend that same project.
+Do not create a new project or repository for later phases.
+
+====================================================================== 1.
+PRODUCT VISION
+======================================================================
+
+ANAMOL AUTOMATION is an offline-first, user-controlled Android
+automation platform. It begins with a powerful auto clicker and swipe
+automation system, then expands into a visual automation studio where
+users can build, edit, test, schedule, monitor, and reuse workflows.
+
+The product should combine: - Precise tap and multi-point click
+automation. - Swipe and gesture automation. - User-selected screen
+coordinates. - Millisecond-level timing and configurable durations. -
+Floating controls for convenient start, pause, resume, and stop. - A
+visual block-based workflow editor. - Variables, conditions, loops,
+custom blocks, and reusable workflows. - OCR and visual-element
+recognition using permitted Android access. - Optional AI assistance for
+drafting workflows. - Standard, Shizuku, and optional Root capability
+modes. - Diagnostics, safety limits, execution history, and recovery. -
+Offline-first operation, with optional online features only where
+useful. - Hindi and English language support. - A minimal, premium,
+customizable interface.
+
+The application must be practical, stable, understandable, and
+maintainable. It must not promise impossible Android capabilities.
+Actual behavior depends on Android version, permissions, device
+manufacturer restrictions, and the available automation interface.
+
+======================================================================
+2. TARGET PLATFORM AND USER EXPERIENCE
+======================================================================
+
+Primary platform: - Android phones. - Kotlin and Jetpack Compose are
+preferred if compatible with the existing repository. - Material 3 may
+be used as a foundation, with a customized design system. - Primary
+target device for compatibility testing: Redmi 12 5G, Android 15,
+ARM64. - Support other Android versions and devices where the required
+APIs are genuinely available.
+
+Languages: - Hindi. - English. - Language can be changed in Settings. -
+All important screens, labels, errors, and help text should be localized
+consistently.
+
+Offline-first requirements: - Core click, swipe, workflow editing, local
+profiles, history, templates, settings, and diagnostics should work
+offline wherever Android permits. - AI provider integrations and
+optional online template catalogs may require internet, but must never
+be mandatory for core automation. - Do not send screen content, workflow
+data, or personal information to external services without explicit user
+consent.
+
+======================================================================
+3. DESIGN IDENTITY
+======================================================================
+
+Brand: ANAMOL AUTOMATION Subtitle: Advanced Android Automation Platform
+
+Default visual identity: - Minimal Premium Graphite Dark. - Clean,
+modern, restrained, professional. - Avoid clutter, excessive gradients,
+excessive bright colors, and large pure-white surfaces. - Smooth, subtle
+transitions; avoid distracting animations.
+
+Suggested dark palette: - Background: #17191C - Card: #22262B - Elevated
+surface: #2C3137 - Sage accent: #8BA99A - Slate blue: #788FA5 - Amber:
+#C49A62 - Primary text: #B7BDC4 - Secondary text: #858D96 - Border:
+#373D44
+
+Theme support: - Dark Mode. - Light Mode using soft warm-gray surfaces,
+not excessive pure white. - Follow System. - User-selectable layout
+presets. - Default layout must retain the Premium Graphite identity. -
+Suggested layout choices: Default Premium, Compact, Comfortable,
+Dashboard, and Minimal. - Users may customize dashboard widgets,
+ordering, and quick actions.
+
+UI quality: - Consistent spacing, typography, icons, cards, and
+navigation. - Responsive layouts for different screen sizes and
+densities. - Accessible labels and readable contrast. - No clipped
+content or broken navigation. - Clear permission explanations. -
+Important actions such as Emergency Stop must remain easy to reach.
+
+======================================================================
+4. PHASE 1 — CORE AUTO CLICKER FOUNDATION
+======================================================================
+
+Goal: Build a dependable offline auto clicker and swipe automation core.
+
+Core click features: 1. Single-point auto click. 2. Multi-point
+clicking. 3. User selects a position directly on the screen. 4.
+Coordinate-based click positioning. 5. Adjustable click interval in
+milliseconds. 6. Configurable number of repetitions. 7. Configurable
+total execution duration. 8. Continuous execution with user-defined stop
+conditions. 9. Start, pause, resume, and stop controls. 10. Floating
+control panel/overlay, subject to Android permission. 11. Clear visual
+markers for configured click points. 12. Edit, move, duplicate, and
+delete click points. 13. Save and load click profiles. 14. Rename and
+organize profiles. 15. Per-profile timing and repetition settings. 16.
+Optional configurable delay before starting. 17. Optional configurable
+delay between actions. 18. User-configurable random timing variation
+where appropriate. 19. Execution progress and elapsed-time display. 20.
+Immediate Emergency Stop.
+
+Swipe features: 1. Configure swipe start and end positions. 2. Configure
+swipe duration. 3. Configure swipe interval. 4. Support multiple swipe
+paths where supported. 5. Save swipe configurations in profiles. 6.
+Preview swipe paths before execution. 7. Edit and remove swipe paths. 8.
+Support combined click-and-swipe sequences.
+
+Timing and execution settings: - Millisecond-level interval input within
+safe and supported limits. - Configurable session duration. -
+Configurable repetitions. - Configurable action count. - Start delay. -
+Per-action delay. - Optional randomization with visible settings. - Stop
+after a chosen duration or number of actions. - Stop on error or
+permission loss. - No hidden unlimited execution by default.
+
+Floating controls: - Start. - Pause. - Resume. - Stop. - Emergency
+Stop. - Show current action and progress. - Allow users to reposition
+the panel. - Avoid obstructing the target area. - Respect Android
+overlay and foreground-service rules.
+
+Profiles and history: - Save and restore configurations. - Rename,
+duplicate, delete, and categorize profiles. - Local execution history. -
+Show timestamps, duration, action count, and outcome. - Provide
+clear-history controls.
+
+Permissions: - Explain Accessibility permission where used. - Explain
+overlay permission where used. - Explain notification/foreground service
+requirements. - Request only permissions needed for the selected
+feature. - Never claim permissions have been granted until verified.
+
+======================================================================
+5. PHASE 2 — VISUAL AUTOMATION STUDIO
+======================================================================
+
+Goal: Transform basic click and swipe functions into a visual,
+block-based automation builder.
+
+Visual workflow editor: - Drag-and-drop or otherwise intuitive
+node/block editor. - Connect blocks to define execution order. - Zoom,
+pan, select, duplicate, delete, and organize nodes. - Clear connection
+lines and validation feedback. - Workflow save, rename, duplicate,
+import, and export. - Workflow preview and test-run capability. - Undo
+and redo where practical.
+
+Core block categories: 1. Click block. 2. Multi-point click block. 3.
+Swipe block. 4. Wait/delay block. 5. Repeat/loop block. 6. If/Else
+condition block. 7. Variable set block. 8. Variable read/use block. 9.
+Text condition block. 10. Screen or element condition block where
+supported. 11. Start/end block. 12. Stop workflow block. 13. Error
+handling block. 14. Notification or user-visible status block where
+permitted. 15. Custom block.
+
+Variables: - Create named variables. - Supported types should be clearly
+defined, such as text, number, boolean, and supported structured
+values. - Set and update values. - Compare variables. - Use variables in
+supported block parameters. - Validate missing or incorrectly typed
+variables. - Scope and lifetime must be documented.
+
+Custom blocks: - Users can create reusable blocks from supported
+actions. - Define input parameters and outputs. - Name and describe
+custom blocks. - Validate dependencies. - Reuse custom blocks across
+workflows. - Avoid arbitrary code execution.
+
+Workflow controls: - Run. - Test Run. - Pause. - Resume. - Stop. -
+Step-through debugging where available. - Show current block. - Show
+execution progress. - Show errors clearly.
+
+Safety: - Maximum session duration. - Maximum actions. - Maximum
+repetitions. - Maximum loop iterations. - Maximum retry count. - Maximum
+wait duration. - Maximum nested loop/depth limits. - Per-workflow
+limits. - Global limits. - Emergency Stop. - Validate workflows before
+execution.
+
+======================================================================
+6. PHASE 3 — SHIZUKU, ROOT, DIAGNOSTICS AND RELIABILITY
+======================================================================
+
+Goal: Add optional advanced integration modes without making them
+mandatory.
+
+Three operating modes:
+
+A. STANDARD MODE - Uses supported Android APIs and Accessibility where
+appropriate. - Must remain usable without Shizuku or Root.
+
+B. SHIZUKU MODE - Integrate using the official Shizuku API. - Detect
+installation, service state, and authorization. - Handle disconnects,
+revocation, and unsupported operations. - Display the actual
+capabilities available on the device. - Do not claim Shizuku grants
+unrestricted Root access.
+
+C. ROOT MODE - Optional support for devices already rooted by their
+owners. - Detect Root availability and authorization. - Request
+authorization only when a supported operation requires it. - Keep
+privileged operations explicit and logged. - Do not silently execute
+privileged commands. - Do not bypass Android or third-party application
+security.
+
+Capability matrix: - Show whether each feature is available in Standard,
+Shizuku, or Root mode. - Show required permissions and Android version
+constraints. - Show statuses such as Available, Permission Required,
+Service Disconnected, Authorization Required, Unsupported, Restricted,
+and Error. - Derive statuses from actual runtime checks, not hardcoded
+claims.
+
+Diagnostics Center: - Accessibility service. - Overlay permission. -
+Notification permission. - Foreground service readiness. - Shizuku
+installation/service/authorization. - Root availability/authorization. -
+Battery restrictions. - Android version. - Workflow engine. - Storage
+and database. - Run diagnostics, recheck, copy report, and clear
+diagnostic history. - Do not claim an issue is fixed until a fresh check
+verifies it.
+
+Reliability: - Duplicate workflow prevention. - Conflicting session
+detection. - Safe execution checkpoints where practical. -
+Interrupted-session detection. - User-confirmed recovery. - Database
+integrity checks. - Backup validation. - Safe migrations. - Avoid
+automatically repeating actions that could have consequences.
+
+Privacy and safety: - No hidden data collection. - No unnecessary
+network permissions. - No silent privileged operations. - No automatic
+permission grants. - No secret background execution. - Transparent
+operation logs. - Explicit consent for sensitive operations.
+
+======================================================================
+7. PHASE 4 — SMART INTELLIGENCE AND WORKFLOW EVOLUTION
+======================================================================
+
+Goal: Make workflows easier to create, understand, validate, and
+maintain.
+
+Feature 1 — AI Workflow Assistant: - Natural-language instructions. -
+Convert instructions into structured workflow drafts. - Display proposed
+actions before saving. - Allow editing and validation. - Optional AI
+provider integration. - No mandatory API key. - Core automation remains
+offline. - Never automatically execute generated workflows. - Explicit
+consent before external data transfer.
+
+Feature 2 — Smart OCR Engine: - Recognize text from permitted
+accessibility information or explicitly authorized screen capture. -
+Exact and partial text matching. - Multiple match handling. - Confidence
+information where available. - User-selected target text. - Timeout and
+preview. - Respect secure-screen restrictions.
+
+Feature 3 — Visual Element Recognition: - User-provided reference
+images. - Authorized screen image matching. - Matching threshold. -
+Multiple matches. - Target preview. - Timeout and manual confirmation. -
+Efficient image processing. - No protected-screen bypass.
+
+Feature 4 — Smart If/Else Engine: - Text exists/does not exist. - Visual
+element detected/not detected. - Variable comparison. - Timer
+condition. - Permission status. - Network status. - Battery threshold. -
+Workflow success/failure.
+
+Feature 5 — Adaptive Automation: - Detect screen-size and orientation
+changes. - Detect invalid or outdated coordinates. - Suggest
+recalibration. - Preview adjusted positions. - Device-specific
+calibration. - Ask before applying important changes.
+
+Feature 6 — Automation Suggestions: - Analyze workflows locally. -
+Suggest removal of unnecessary repeated actions. - Identify missing
+error handling and stop conditions. - Identify excessive repetition and
+invalid dependencies. - Suggest reusable components. - Suggestions
+remain optional.
+
+Feature 7 — Workflow Recorder: - Explicit recording start and stop. -
+Record supported user actions. - Preview and edit recorded actions. -
+Save as workflow. - Never record secretly. - Exclude passwords and
+sensitive form contents.
+
+Feature 8 — Workflow Timeline Editor: - Visual timeline. - Reorder,
+edit, duplicate, and delete actions. - Edit delays. - Undo and redo. -
+Preview timing. - Synchronize with workflow graph.
+
+Feature 9 — Reusable Workflow Components: - Create reusable
+components. - Define inputs and outputs. - Reuse across workflows. -
+Validate dependencies. - Update references safely.
+
+Feature 10 — Workflow Version Control: - Automatic snapshots where
+practical. - Manual versions and descriptions. - Timestamps. - Restore
+older versions. - Preserve current versions. - Prevent accidental
+overwrites.
+
+Feature 11 — Workflow Comparison: - Compare two versions. - Show
+added/removed actions. - Show modified parameters. - Show changed
+conditions and variables. - Show execution-order changes.
+
+Feature 12 — Workflow Dependency Manager: - Check permissions. - Check
+variables and custom blocks. - Check referenced workflows. - Check
+automation engines. - Check device compatibility. - Check missing
+resources and invalid connections. - Show a pre-execution report.
+
+======================================================================
+8. PHASE 5 — ADVANCED AUTOMATION AND MONITORING
+======================================================================
+
+Goal: Provide advanced control, scheduling, monitoring, debugging, and
+safe recovery.
+
+Feature 13 — Multi-Workflow Manager: - Categories, favorites, search,
+tags, recent workflows, and status. - User-controlled execution. -
+Duplicate execution prevention. - Conflict detection. - Do not run
+conflicting sessions concurrently unless explicitly supported and safely
+validated.
+
+Feature 14 — Action Queue Manager: - Queue visualization. - Reorder
+pending actions. - Pause, resume, and cancel. - Show current action and
+progress. - Handle errors. - Prevent accidental duplicate execution.
+
+Feature 15 — Smart Scheduling: - One-time and repeating schedules. -
+Start/end conditions. - Enable/disable. - Next execution time. -
+Schedule history. - Duplicate schedule detection. - Use appropriate
+Android scheduling APIs. - Respect Doze, battery restrictions, and
+background execution limits. - Never promise uninterrupted execution
+where Android cannot provide it.
+
+Feature 16 — Battery-Aware Automation: - Battery status display where
+permitted. - Configurable low-battery threshold. - Warnings and pause
+recommendations. - User-configurable policies. - Avoid unnecessary
+polling.
+
+Feature 17 — Network-Aware Conditions: - Network
+available/unavailable. - Wi-Fi status where permitted. - Connection
+timeout. - Network condition blocks. - Connection-change handling. - No
+hidden network monitoring.
+
+Feature 18 — Orientation-Aware Automation: - Portrait and landscape
+profiles. - Orientation detection. - Coordinate recalibration. -
+Resolution compatibility. - Orientation-specific workflows. - Preview
+before applying changes.
+
+Feature 19 — Visual Workflow Debugger: - Current/previous/next node
+highlighting. - Breakpoints. - Step execution. - Pause and resume. -
+Variable and loop inspection. - Execution logs. - Error highlighting.
+
+Feature 20 — Execution Replay: - Local session history viewer. - Action
+timeline and timestamps. - Completed and failed actions. - Diagnostic
+details. - Screenshots only when explicitly authorized. - Replay is an
+inspection feature by default. - Never automatically replay previous
+actions.
+
+Feature 21 — Failure Recovery System: - Configurable retries. -
+Timeouts. - Fallback actions. - Safe termination. - Checkpoints. -
+Manual recovery. - Recovery history. - Never retry consequential actions
+indefinitely.
+
+Feature 22 — Performance Profiler: - Workflow duration. - Average action
+duration. - Action and failure counts. - Queue duration. - Engine
+performance. - Available memory and battery information where
+permitted. - Low-overhead monitoring.
+
+Feature 23 — Automation Health Monitor: - Accessibility. - Overlay and
+foreground service. - Notification permission. - Workflow, click, swipe,
+and OCR engines. - Shizuku and Root status. - Database and storage. -
+Accurate runtime readiness states.
+
+Feature 24 — Smart Error Explanation: - Explain what happened. - Show
+technical error code where available. - Identify affected module. - Give
+possible causes and suggested solutions. - Show whether retry is safe. -
+Preserve technical logs for advanced users.
+
+======================================================================
+9. PHASE 6 — ECOSYSTEM, PRIVACY AND FINAL RELEASE
+======================================================================
+
+Goal: Finish customization, extensibility, privacy, compatibility,
+testing, documentation, and release verification.
+
+Feature 25 — Custom Automation Dashboard: - Add/remove widgets. -
+Reorder sections. - Customize quick actions. - Favorite workflows. -
+Recent executions. - Automation health and statistics. - Restore default
+dashboard.
+
+Feature 26 — Advanced Shortcut System: - Custom shortcuts. - Favorite
+actions. - Quick actions. - Recently used commands. - Searchable Command
+Palette. - Supported Android home-screen shortcuts. - Every shortcut
+must have a clearly defined action.
+
+Feature 27 — Workflow Template Marketplace: - Offline-first template
+library. - Built-in templates. - Categories, search, and filters. -
+Preview, import, and export. - Favorites. - Compatibility and
+required-permission preview. - Optional online catalog only. - Validate
+imported templates. - Never auto-execute imported workflows.
+
+Feature 28 — Plugin Developer SDK: - Plugin manifest and metadata. -
+Version compatibility. - Declared capabilities. - Explicit user
+approval. - Allowlisted APIs. - Enable/disable and removal. -
+Diagnostics. - Secure sandbox or platform-compliant extension design. -
+No arbitrary downloaded code with unrestricted device access. - Document
+the plugin API.
+
+Feature 29 — Privacy Control Center: - List permissions and why they are
+needed. - Show which feature uses each permission. - Explain local
+storage. - Show AI provider and network status. - Show plugin
+permissions. - Show import/export activity and recording status. - Clear
+history and delete selected local data. - Manage backups. - No hidden
+telemetry, secret recording, or unnecessary collection.
+
+Feature 30 — Automation Compatibility Lab: - Android version. - Screen
+resolution and density. - Orientation. - Required permissions and
+services. - Available automation mode. - Shizuku and Root
+availability. - Workflow dependencies. - Unsupported actions and system
+restrictions. - Results: Compatible, Compatible with limitations,
+Permission required, Unsupported, Needs recalibration, or Error. - Never
+claim support without runtime capability checks.
+
+======================================================================
+10. TECHNICAL ARCHITECTURE EXPECTATIONS
+======================================================================
+
+Inspect the existing codebase first. Preserve working architecture. Do
+not migrate technologies merely for preference.
+
+Preferred technologies when appropriate: - Kotlin. - Jetpack Compose. -
+Material 3. - MVVM. - Clean Architecture. - Coroutines and
+Flow/StateFlow. - Room. - DataStore. - Dependency Injection. - Modular
+Gradle architecture.
+
+Engineering requirements: - No main-thread blocking. - Avoid memory
+leaks. - Avoid duplicate background jobs. - Respect lifecycle changes. -
+Use structured concurrency. - Optimize database queries. - Efficient
+image/OCR processing. - Avoid unnecessary battery use. - Clear
+separation of UI, domain, data, and platform integrations. - Every
+feature must have explicit supported/unsupported behavior.
+
+Database: - Inspect existing Room schema. - Use safe migrations. -
+Preserve existing workflows, settings, profiles, custom blocks,
+variables, history, recordings, and backups. - Validate imported JSON
+and template data. - Never perform destructive migration without a
+tested preservation plan.
+
+======================================================================
+11. SAFETY, PERMISSIONS AND ANDROID LIMITATIONS
+======================================================================
+
+All automation must remain transparent and user-controlled.
+
+Required: - Explain permissions before requesting them. - Make
+automation status visible. - Provide pause and Emergency Stop. - Enforce
+duration, action, repetition, retry, and loop limits. - Stop safely on
+permission revocation or service disconnection. - Do not bypass secure
+screens or Android protections. - Do not access another app’s protected
+data without authorization. - Do not secretly record screens or input. -
+Do not collect passwords or sensitive form contents. - Do not execute
+imported workflows without user action. - Do not silently execute
+privileged Root/Shizuku operations. - Use the least privilege required.
+
+Important Android constraints: - Accessibility, overlays, screen
+capture, foreground services, background scheduling, and privileged
+operations have platform restrictions. - OEM battery management can
+interrupt automation. - Secure/protected screens may be inaccessible. -
+Shizuku is not equivalent to unrestricted Root. - Root support depends
+on the device, root manager, authorization, Android version, and
+implementation. - Never claim universal compatibility or uninterrupted
+background execution.
+
+======================================================================
+12. TESTING AND QUALITY ASSURANCE
+======================================================================
+
+Do not assume code works merely because it was written.
+
+Run real tests and report actual results.
+
+Unit tests: - Click/swipe and timing logic. - Workflow engine. -
+Conditions and variables. - OCR processing. - Visual matching. - Queue
+manager. - Scheduler logic. - Recovery. - Compatibility checks. - Plugin
+validation. - Database migrations.
+
+Integration tests: - Workflow execution. - Import/export. -
+Scheduling. - Permission handling. - Shizuku/Root capability checks
+where testable. - Recovery behavior. - Existing Phase 1-3 integrations.
+
+UI tests: - Dashboard. - Floating panel where testable. - Workflow
+editor and timeline. - Debugger. - Privacy Center. - Compatibility
+Lab. - Settings and theme switching. - Hindi and English localization.
+
+Reliability tests: - Pause/resume/stop. - Emergency Stop. - App
+restart. - Process interruption. - Device rotation. - Missing/revoked
+permissions. - Service disconnect. - Storage errors. - Invalid
+workflow. - Excessive loops. - Duplicate schedules. - Large execution
+history.
+
+Performance tests: - Startup. - Large workflows. - Long execution
+history. - OCR/image processing. - Memory and battery behavior. - UI
+responsiveness.
+
+Test environment: - Primary target: Redmi 12 5G, Android 15, ARM64. -
+Test other Android versions where available. - Distinguish emulator
+testing from physical-device testing. - Do not claim physical-device
+verification if no physical device was used.
+
+Fix discovered critical issues and rerun affected tests. Never claim
+zero bugs or mark unexecuted tests as passed.
+
+======================================================================
+13. REQUIRED PROJECT DOCUMENTATION
+======================================================================
+
+Maintain or create: - README.md - PHASE_1_COMPLETION_REPORT.md -
+PHASE_2_COMPLETION_REPORT.md - PHASE_3_COMPLETION_REPORT.md -
+PHASE_4_COMPLETION_REPORT.md - PHASE_5_COMPLETION_REPORT.md -
+PHASE_6_COMPLETION_REPORT.md - FINAL_COMPLETION_REPORT.md -
+FEATURE_MATRIX.md - ARCHITECTURE.md - BUILD_INSTRUCTIONS.md -
+PERMISSIONS_AND_PRIVACY.md - SHIZUKU_SETUP.md - ROOT_SETUP.md -
+PLUGIN_DEVELOPER_GUIDE.md - TROUBLESHOOTING.md - TEST_REPORT.md -
+KNOWN_LIMITATIONS.md - CHANGELOG.md
+
+Every report must distinguish: - Fully implemented and tested. -
+Implemented but not physically verified. - Partially implemented. -
+Unsupported due to Android/device limitations. - Not implemented.
+
+======================================================================
+14. DEVELOPMENT WORKFLOW FOR AI CODING AGENTS
+======================================================================
+
+This is a six-phase project. Work phase by phase.
+
+Before modifying: 1. Inspect repository and current Git status. 2. Read
+previous phase reports. 3. Identify the existing architecture and
+conventions. 4. Create a concise implementation plan. 5. Identify risks
+and database changes. 6. Create a Git commit or backup before major
+changes.
+
+During implementation: - Work incrementally by module. - Preserve
+existing features. - Do not replace working code without reason. - Add
+tests with each feature. - Run relevant tests after each major change. -
+Keep documentation updated. - Do not begin the next phase until the
+current phase has a completion report and build/test status.
+
+After each phase: - Run Gradle build. - Run unit tests. - Run available
+integration/UI tests. - Run static analysis. - Fix critical errors. -
+Verify APK output if build configuration permits. - Report failed and
+untested items honestly. - Create a Git commit/backup.
+
+Do not attempt a risky all-at-once rewrite.
+
+======================================================================
+15. FINAL RELEASE ACCEPTANCE CRITERIA
+======================================================================
+
+The product is ready for release only when: 1. The app is branded ANAMOL
+AUTOMATION everywhere. 2. Core click and swipe automation works within
+Android constraints. 3. Coordinate selection and timing controls work.
+4. Floating controls work where permissions allow. 5. Profiles and local
+history work. 6. Visual Automation Studio works. 7. Blocks, variables,
+conditions, loops, and custom blocks work. 8. Safety Guard and Emergency
+Stop work. 9. Standard mode works without Root or Shizuku. 10. Shizuku
+and Root capabilities are accurately detected and optional. 11.
+Diagnostics and capability matrix report real states. 12. Phase 4
+intelligence and workflow features are implemented or clearly documented
+as limited/unavailable. 13. Phase 5 controls, scheduling, monitoring,
+and recovery are tested. 14. Phase 6 dashboard, shortcuts, templates,
+plugin architecture, privacy, and compatibility features are verified.
+15. Hindi and English are supported. 16. Dark, Light, and Follow System
+themes work. 17. User layout customization works. 18. Existing user data
+is preserved. 19. Critical discovered issues are fixed. 20. Build and
+test reports are accurate. 21. Source code and documentation are
+delivered.
+
+Final deliverables: - Complete Android Studio source project. - Release
+APK if build/signing configuration permits. - Build instructions. -
+README. - Feature implementation matrix. - Phase completion reports. -
+Final test report. - Known limitations. - Release notes.
+
+Do not expose signing keys, passwords, API secrets, or private tokens.
+
+======================================================================
+16. FINAL INSTRUCTION TO THE DEVELOPMENT AI
+======================================================================
+
+Build and maintain ANAMOL AUTOMATION as one coherent, professional,
+offline-first Android automation platform.
+
+Understand the complete product vision before making changes.
+
+Phases 1-3 establish the core clicker, swipe, visual workflow, custom
+blocks, variables, safety, diagnostics, and optional Shizuku/Root
+integrations.
+
+Phase 4 adds smart intelligence and workflow evolution.
+
+Phase 5 adds advanced automation control, scheduling, monitoring,
+debugging, and recovery.
+
+Phase 6 completes the ecosystem, customization, privacy, compatibility,
+quality assurance, and release.
+
+Do not create a new app for each phase. Do not discard existing work. Do
+not promise unsupported Android capabilities. Do not claim untested
+features work. Do not claim the app is bug-free without evidence.
+
+The final application name must always be:
+
+ANAMOL AUTOMATION
+
+The final product should feel like a complete Android automation studio:
+powerful, clean, customizable, safe, reliable, and maintainable.

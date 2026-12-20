@@ -1,0 +1,999 @@
+================================================================================
+MASTER AUTOMATION
+APK ANALYSIS, DIAGRAM GUIDE, AND EXACT AI BUILD PROMPT
+================================================================================
+Generated: 2026-12-20
+Source file analyzed: Automate_1.53.2com.llamalab.automate.apk
+Source size: 14,122,538 bytes (13.47 MB)
+Source package: com.llamalab.automate
+Source version: 1.53.2 (versionCode 266)
+Target product name requested by user: "Master Automation"
+Everything else: replicate the reference app as faithfully as possible.
+
+This document is written in English, as requested. It contains:
+  Part 0  - Read this first (legal and safety notes)
+  Part 1  - Executive summary
+  Part 2  - Exact app identity / fingerprint
+  Part 3  - Provenance warning: this APK is a third-party repack
+  Part 4  - Architecture diagrams (with "how to read" guides)
+  Part 5  - Screen and navigation diagrams
+  Part 6  - Data model diagram
+  Part 7  - Flow execution and block diagrams
+  Part 8  - Complete feature inventory (16 categories, 418 documented blocks,
+             104 functions)
+  Part 9  - Android components (activities, services, receivers, providers)
+  Part 10 - Permissions and capabilities
+  Part 11 - Technology stack found inside the APK
+  Part 12 - Visual identity (icon, logo, colors, fonts, imagery)
+  Part 13 - Bundled documentation / asset map
+  Part 14 - Recommended build plan (phases)
+  Part 15 - THE EXACT PROMPT TO GIVE YOUR AI (copy and paste)
+  Part 16 - Short version of the prompt
+  Part 17 - Acceptance checklist
+  Part 18 - How this analysis was produced (commands and files)
+
+================================================================================
+PART 0 - READ THIS FIRST (LEGAL AND SAFETY NOTES)
+================================================================================
+
+1. "Automate" and its logo/wordmark are the intellectual property of LlamaLab.
+   The reference APK you supplied is a proprietary, commercially sold app.
+   You may use this document to LEARN how the app works, or to rebuild a
+   personal/authorized replacement. Do not distribute a copy that reuses the
+   original trademark, logo artwork, icons, screenshots, or bundled help text
+   unless you own those rights or have explicit permission.
+
+2. The requested name change ("Master Automation") is exactly the right first
+   step: it avoids impersonating the original product. All other visual and
+   functional details can be reproduced as a "faithful functional clone"
+   made from your own implementation. If you do own a license and want to use
+   the original image assets in your own private build, extract them from the
+   APK with apktool (see Part 18); the file paths are listed in Part 12.
+
+3. IMPORTANT SECURITY FINDING: this particular APK is NOT signed with the
+   official LlamaLab developer key. It is signed with a self-signed certificate
+   whose subject is:
+       CN=youarefinished, OU=android, O=Google, L=LA, ST=California, C=US
+   Signature algorithm: SHA1withRSA (weak), 1024-bit RSA key (weak).
+   Certificate validity: 2021-11-20 to 2046-11-14.
+   JAR signature files are named META-INF/YOUAREFINISHED.RSA and
+   META-INF/YOUAREFINISHED.SF, with a repack timestamp of 2026-08-22.
+   Conclusion: this is a third-party MODIFIED/REPACKAGED build (very likely a
+   "premium unlocked" mod), not the genuine Play Store release. Treat it as
+   untrusted: it may have been altered. The analysis below describes what this
+   particular file contains. The genuine v1.53.2 from Google Play may differ.
+
+================================================================================
+PART 1 - EXECUTIVE SUMMARY
+================================================================================
+
+What the app is:
+  A general-purpose Android automation app built around a VISUAL FLOWCHART
+  editor. The user drags "blocks" onto a canvas, connects them with paths, and
+  the app executes them. It is similar in spirit to Tasker, MacroDroid, or
+  Automate-style flow automation, but its model is explicitly "flow + fiber":
+
+    FLOW    = the source code: a graph of blocks connected by paths.
+    BLOCK   = one single task or one condition/decision.
+    FIBER   = one running instance of a flow, with its own variables.
+    PATH    = the connector between block dots (in / yes / no / next).
+
+  The app ships with 418 documented blocks in 16 categories, plus 104
+  expression functions. It can automate almost every Android subsystem: apps,
+  phone calls, SMS, notifications, connectivity, files, camera, sensors,
+  location, settings, dialogs, widgets, wallpapers, and more.
+
+  It has a free edition limited to 30 simultaneously running blocks and a
+  one-time "Premium" in-app purchase that removes that limit. (The supplied
+  repack may have this bypassed.)
+
+  It has a built-in help system (HTML assets), an online "Community" flow
+  sharing section, backup/restore, an app widget, a quick-settings tile set,
+  a dream/screensaver, a live wallpaper, an accessibility service, a
+  notification listener, an input method, and optional privileged/root
+  ("legacy", "privileged", "superuser") shell execution modes.
+
+Why it is a big build:
+  - 94 declared activities, 40 services, 17 receivers, 4 content providers.
+  - 114 declared permissions.
+  - 1282 smali classes (after dexlib normalization), 1 DEX file, 4 native ABIs.
+  - 580 asset files, 2965 resource files, 7133 localized strings (base).
+  - Custom Views for the flowchart canvas, drag/drop, omnidirectional scroll,
+    wheel/number pickers, and icon pickers.
+
+================================================================================
+PART 2 - EXACT APP IDENTITY / FINGERPRINT
+================================================================================
+
+Field                         Value
+----------------------------- -------------------------------------------------
+File name                     Automate_1.53.2com.llamalab.automate.apk
+Package name                  com.llamalab.automate
+Application label             "Automate"
+Displayed vendor              "LlamaLab" (res/values/strings.xml, application_vendor)
+Version name                  1.53.2
+Version code                  266
+minSdk                        14 (Android 4.0)
+targetSdk                     36 (Android 16)
+compileSdk                    36, codename "16"
+Install location              internalOnly
+sharedUserId                  com.llamalab.automate
+Launcher activity             com.llamalab.automate.FlowListActivity
+Secondary launcher             com.llamalab.automate.AlternativeLaunchActivity
+                              (disabled by default, label "Automate flow")
+Main icon resource            res/PT.xml -> @mipmap/ic_launcher_adaptive
+Native ABIs                   arm64-v8a, armeabi-v7a, x86, x86_64
+Densities                     120,160,240,320,480,640,65534,65535 (anydpi)
+Screens                       small, normal, large, xlarge; any-density
+Locales in this file          --_-- (single English asset set: assets/en/)
+Google Play billing           version 8.0.0
+Firebase                      Cloud Messaging present; Analytics/Performance
+                              explicitly deactivated in manifest metadata.
+
+Build metadata in asset:      assets/en/version.html
+  "Automate 1.53.2 - Target Android 16; Updated to Google Play billing version
+   8; Heart rate block requires Health Connect permission on Android 16+;
+   Fixed Bluetooth device connect block to work on Android 16+ using
+   privileged service; Fixed Flashlight blocks to not require camera
+   permission on Android 6+; Fixed help search failure on Android 6."
+
+================================================================================
+PART 3 - PROVENANCE WARNING (DETAILS)
+================================================================================
+
+The APK's signing block was decoded with keytool:
+
+  Owner/ Issuer : CN=youarefinished, OU=android, O=Google, L=LA,
+                  ST=California, C=US
+  Serial        : 6391bab
+  Valid         : Sat Nov 20 12:02:04 GMT 2021 -> Wed Nov 14 12:02:04 GMT 2046
+  Algorithm     : SHA1withRSA, 1024-bit RSA
+  SHA1          : 13:50:1C:91:42:46:08:B5:DC:A1:FF:C8:57:AB:C1:73:48:8B:77:84
+  SHA256        : 79:81:16:2E:75:CD:76:8F:C2:EF:AC:EE:77:3C:92:4B:E0:C5:
+                  22:17:A8:6D:85:C4:D2:A8:30:4F:2B:F1:C4:B4
+
+  The official LlamaLab release is signed with LlamaLab's own key, and its JAR
+  signature entry would not be named "YOUAREFINISHED". Therefore this copy has
+  been unpacked and re-signed by a third party. All entry timestamps were
+  normalized to 1981-01-01 (typical for repack tools), except the signature
+  files dated 2026-08-22.
+
+  Practical consequence for the rebuild:
+  - The spec in this document describes THIS file, including things that may
+    be modifications (e.g. possible premium bypass).
+  - Do not assume behavior that depends on the official Play licensing flow is
+    identical in the genuine app.
+  - Do not install this repack on a primary device.
+
+================================================================================
+PART 4 - ARCHITECTURE DIAGRAMS (WITH READING GUIDES)
+================================================================================
+
+DIAGRAM 4.1 - High-level runtime architecture (Mermaid)
+
+```mermaid
+flowchart TB
+  subgraph UI["UI process (:ui)"]
+    FL["FlowListActivity<br/>home / flow list / drawer"]
+    FE["FlowEditActivity<br/>Flowchart custom View + block editor"]
+    FD["FlowDetailsActivity<br/>properties, run log, variables"]
+    SET["SettingsActivity<br/>preferences / access control / backup"]
+    HLP["HelpActivity / AboutActivity<br/>WebView over assets/en"]
+    CM["Community activities<br/>browse / upload / review"]
+  end
+
+  subgraph CORE["Main process"]
+    AS["AutomateService<br/>foreground service, fiber scheduler"]
+    EX["Flow engine<br/>blocks, fibers, variables, expressions"]
+    DB["Room / internal storage<br/>flows + saved fibers + settings"]
+    PR["AutomateProvider<br/>cross-app content provider"]
+  end
+
+  subgraph SYS["Android system integrations"]
+    AC["AccessibilityService + button"]
+    NL["NotificationListenerService"]
+    TILE["9 Quick Settings tiles"]
+    IME["InputMethodService"]
+    WW["AppWidget / Dream / Wallpaper"]
+    CALL["InCall + CallScreening services"]
+    VOICE["VoiceInteraction / Recognition"]
+    RC["Boot receiver, alarms, WorkManager"]
+  end
+
+  subgraph EXT["External / optional"]
+    GMS["Google Play billing, GCM, Maps"]
+    ML["ML Kit: barcode + text recognition"]
+    ROOT["Privileged / Superuser / ADB shell"]
+    PL["Plug-in apps (Tasker, Termux, etc.)"]
+  end
+
+  FL --> FE
+  FL --> FD
+  FL --> SET
+  FL --> HLP
+  FL --> CM
+  FE --> AS
+  FD --> AS
+  AS --> EX
+  EX --> DB
+  EX --> AC
+  EX --> NL
+  EX --> TILE
+  EX --> IME
+  EX --> WW
+  EX --> CALL
+  EX --> VOICE
+  EX --> RC
+  EX --> PR
+  EX --> GMS
+  EX --> ML
+  EX --> ROOT
+  EX --> PL
+```
+
+HOW TO READ DIAGRAM 4.1:
+  Read top to bottom. The top box is what the user sees (a separate Android
+  process named ":ui"). The middle box is the engine that actually runs
+  automations, hosted by a foreground service so Android does not kill it.
+  The bottom two boxes are the Android APIs and third-party services that
+  blocks talk to. The arrows mean "starts / calls / reads and writes data".
+  Key takeaway: the UI never executes a flow itself; it edits flow definitions
+  and commands the service. The service owns all running fibers.
+
+DIAGRAM 4.2 - Process and storage boundary (ASCII)
+
+  +-----------------------------+        +-------------------------------+
+  | Process com.llamalab.automate|        | Process ...automate:ui        |
+  |  AutomateService (foreground)|<------>|  FlowList / FlowEdit / Prefs |
+  |  Flow engine, fibers, DB     | Binder |  Help (WebView), Community   |
+  +--------------+--------------+        +-------------------------------+
+                 |
+                 v
+  +------------------------------------------------------------------+
+  | Internal app storage                                             |
+  |  - Flow definitions (XML/JSON-like serialized graphs)            |
+  |  - Saved fiber state (resumes after reboot)                      |
+  |  - Settings, accounts, variables, logs                           |
+  |  - Room database (WorkManager, community cache)                  |
+  +------------------------------------------------------------------+
+                 ^
+                 |
+  AutomateProvider (exported, guarded by
+  com.llamalab.automate.permission.ACCESS_CONTENT_PROVIDER)
+
+HOW TO READ DIAGRAM 4.2:
+  The two boxes at the top are separate Linux processes in the same app. The
+  arrow between them is Android Binder IPC. The lower block is private disk
+  storage that survives reboot. The provider is the controlled "door" through
+  which other apps (with the app's custom permission) can read/write flows.
+
+DIAGRAM 4.3 - One automation end to end (Mermaid sequence)
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant UI as FlowEditActivity
+  participant S as AutomateService
+  participant E as Flow engine (fiber)
+  participant D as Android device
+  U->>UI: Drag blocks, connect dots, set fields
+  UI->>S: Save flow definition
+  U->>UI: Tap Play
+  UI->>S: startFlow(flowId)
+  S->>E: Create fiber (own variable set)
+  loop while fiber has a current block
+    E->>D: Perform block task / check condition
+    D-->>E: Result (OK / YES / NO / error)
+    E->>E: Assign output variables
+    E->>E: Follow path to next block
+  end
+  E-->>S: Fiber reached unconnected dot or error
+  S-->>UI: Update notification / log / UI badge
+```
+
+HOW TO READ DIAGRAM 4.3:
+  Time runs downward. The user only interacts with the UI; the engine loop
+  (the "loop" box) repeats until the fiber stops. Each pass executes exactly
+  one block. "Follow path" is why flows can form loops and run forever.
+
+================================================================================
+PART 5 - SCREEN AND NAVIGATION DIAGRAMS
+================================================================================
+
+DIAGRAM 5.1 - Main navigation map (Mermaid)
+
+```mermaid
+flowchart LR
+  L[FlowListActivity] --> E[FlowEditActivity]
+  L --> D[FlowDetailsActivity]
+  L --> S[SettingsActivity]
+  L --> H[HelpActivity]
+  L --> A[AboutActivity]
+  L --> P[PremiumPurchaseActivity]
+  L --> C[CommunityActivity]
+  E --> SE[StatementEditActivity<br/>block editor]
+  E --> BP[Block picker<br/>16 categories]
+  E --> IP[Icon / path / app / contact<br/>pickers]
+  D --> LOG[Run log and variables]
+  D --> EXP[Export: FLO / PNG / PDF]
+  S --> AC[Access control]
+  S --> BK[Backup / restore]
+  S --> NC[Notification channels]
+  S --> ST[Storage access]
+  C --> CAT[Category flow list]
+  C --> UP[Upload flow]
+  C --> REV[Reviews]
+```
+
+HOW TO READ DIAGRAM 5.1:
+  L is the home screen. The drawer and the FAB (floating action button) on the
+  flow list lead to the editor and the other screens. The editor opens the
+  block picker, which is grouped into the 16 categories listed in Part 8.
+  Export is available as .flo (data), PNG (image) and PDF (document) via
+  FlowExportActivity$Data / $Png / $Pdf.
+
+DIAGRAM 5.2 - Flow list screen layout (ASCII, from activity_flow_list.xml)
+
+  +----------------------------------------------------------+
+  | Toolbar: title "Flows", search, overflow menu            |
+  | [drawer]  flows / community / settings / help / premium  |
+  +----------------------------------------------------------+
+  | Tab / filter row: All | Running | (sort options)         |
+  +----------------------------------------------------------+
+  | RecyclerView: one card per flow                          |
+  |   [icon] Flow name        [running badge]  [play/stop]   |
+  |   ...                                                    |
+  +----------------------------------------------------------+
+  | FAB (+): New flow / Import flow                          |
+  +----------------------------------------------------------+
+
+DIAGRAM 5.3 - Flow editor screen layout (ASCII, from activity_flow_edit.xml)
+
+  +----------------------------------------------------------+
+  | Toolbar: flow name, undo/redo, save, run, overflow       |
+  +----------------------------------------------------------+
+  | Drawer: block categories (expandable list)               |
+  +----------------------------------------------------------+
+  | OmnidirectionalScrollView                               |
+  |   +--------------------------------------------------+  |
+  |   | Flowchart (custom View)                          |  |
+  |   |   [B1]---(OK)--->[B2?]--YES-->[B3]               |  |
+  |   |     |              NO                            |  |
+  |   |     +----------> [B4]                            |  |
+  |   +--------------------------------------------------+  |
+  +----------------------------------------------------------+
+  | FAB cluster: add block, zoom, fit, properties            |
+  +----------------------------------------------------------+
+
+HOW TO READ DIAGRAMS 5.2 AND 5.3:
+  These are the two screens that define the product's look and feel. The
+  editor is the signature screen: a pannable/zoomable canvas (custom
+  OmniDirectionalScrollView + Flowchart View), a left drawer with an
+  ExpandableListView of block categories, and FABs for actions. The block
+  cards are rounded rectangles with colored header, title, icon and connector
+  dots. Recreate this layout exactly; it is what makes the app recognizable.
+
+================================================================================
+PART 6 - DATA MODEL DIAGRAM
+================================================================================
+
+DIAGRAM 6.1 - Core entities (Mermaid ER)
+
+```mermaid
+erDiagram
+  FLOW ||--o{ BLOCK : contains
+  FLOW ||--o{ FIBER : "can spawn (running instance)"
+  BLOCK ||--o| BLOCK : "YES path"
+  BLOCK ||--o| BLOCK : "NO path"
+  BLOCK ||--o| BLOCK : "OK / NEXT path"
+  FIBER ||--o{ VARIABLE : "own copy"
+  FIBER }o--|| BLOCK : "current block pointer"
+  FLOW ||--o{ LOG_ENTRY : writes
+```
+
+HOW TO READ DIAGRAM 6.1:
+  A FLOW is a saved graph of BLOCKs. A FIBER is created when a flow starts;
+  it holds its own VARIABLE values and a pointer to the current BLOCK. Each
+  BLOCK has up to three outgoing connectors (OK/NEXT, YES, NO). LOG_ENTRY is
+  the run log shown in Flow Details. The same flow can have many fibers at
+  once, each independent - that is the "fiber" concept from the docs.
+
+Block configuration has exactly three sections (documented in flow.html):
+  1. Compile-time options - set by the user while editing, never at runtime.
+     The most important one is "Proceed".
+  2. Input arguments - evaluated at runtime; may contain literals, variables,
+     or expressions such as  split(text,"\n")[0]  .
+  3. Output variables - names of user-declared variables where results are
+     stored after the block completes.
+
+================================================================================
+PART 7 - FLOW EXECUTION AND BLOCK DIAGRAMS
+================================================================================
+
+DIAGRAM 7.1 - Fiber lifecycle state machine (Mermaid)
+
+```mermaid
+stateDiagram-v2
+  [*] --> Created: manual start / Flow start / Fork
+  Created --> Running: schedule first block (Flow beginning)
+  Running --> Paused: block awaits completion or "When changed"
+  Paused --> Running: task finished / condition changed
+  Running --> Running: follow connector to next block
+  Running --> Stopped: unconnected dot
+  Running --> Stopped: Flow stop / Fiber stop / manual stop
+  Running --> Stopped: unhandled failure
+  Stopped --> [*]
+  Running --> Saved: device shutdown (state written to disk)
+  Saved --> Running: boot with "Run on system startup"
+```
+
+HOW TO READ DIAGRAM 7.1:
+  A fiber pauses rather than busy-waits: that is how the app avoids draining
+  the battery. The docs recommend "When changed" Proceed options instead of
+  timed polling. Crucially, fibers are serialized to internal storage, so a
+  reboot resumes them at the last block if "Run on system startup" is on.
+
+DIAGRAM 7.2 - Anatomy of a block (ASCII)
+
+  +-------------------------------------------+
+  | [icon]  Block title (e.g. "Wi-Fi connected?")  |
+  +-------------------------------------------+
+  | IN  o----->  (one or more incoming paths)  |
+  |                                           |
+  | OPTIONS:  Proceed = Immediately |When changed|
+  |           (other block-specific switches) |
+  |                                           |
+  | INPUTS:   argument fields (expressions)    |
+  | OUTPUTS:  variable names for results       |
+  +-------------------------------------------+
+  | YES o---->   NO o---->   (decision blocks) |
+  | OK  o---->              (action blocks)    |
+  +-------------------------------------------+
+
+HOW TO READ DIAGRAM 7.2:
+  Action blocks have one outcome (OK). Decision blocks have two (YES/NO).
+  The "Proceed" option is the distinctive feature: Automate merges what other
+  apps call "event triggers" and "condition checks" into one block. Example:
+  the "Wi-Fi connected?" block can either check the current state immediately
+  or wait until the state changes.
+
+DIAGRAM 7.3 - Example flow graph (ASCII)
+
+  [Flow beginning]
+         | OK
+         v
+  [Notification posted?] --NO--> [Delay 1 min] --OK--+
+         | YES                                        |
+         v                                            |
+  [Parse notification text]                           |
+         | OK                                         |
+         v                                            |
+  [Expression true? text contains "OTP"]              |
+         | YES          | NO                          |
+         v              v                             |
+  [Clipboard set]  [Toast show]                       |
+         | OK                                         |
+         +-------------------+------------------------+
+                             v
+                     (back to "Notification posted?")
+
+HOW TO READ DIAGRAM 7.3:
+  This is a representative flowchart built from real block names. Each arrow
+  is a path between connector dots. The loop back to the top is intentional:
+  a long-running automation is an infinite loop that pauses at the "when
+  changed" block. The flowchart editor renders exactly this kind of graph.
+
+================================================================================
+PART 8 - COMPLETE FEATURE INVENTORY
+================================================================================
+
+8.1 Block categories and counts (from assets/en/help/block/index.html).
+    The strings resource defines 420 stmt_*_title entries; the HTML documents
+    418 blocks. Minor mismatch is normal (aliases / undocumented blocks).
+
+  Category             Blocks  Representative blocks
+  -------------------  ------  -----------------------------------------------
+  Apps                     43  App start, App decision, App foreground?,
+                              App kill, Broadcast send/receive, Shell command,
+                              ADB shell command, Plug-in action
+  Battery & power          17  Battery charging?, Battery level?, Device
+                              reboot/shutdown, Doze mode, Power save mode,
+                              Keep awake, CPU speed get/set
+  Camera & sound           52  Take picture, Capture image/video, QR generate,
+                              Barcode scan, Speak, Speech recognition,
+                              Audio record, Sound play, Vibrate, Flashlight
+  Concurrency               7  Atomic add/load/store, Variables give/take
+  Connectivity             51  Wi-Fi enabled/connect/scan/signal, Bluetooth
+                              scan/pair/GATT, Mobile data, NFC, HTTP request,
+                              Ping, USB, Wake-on-LAN, Network type
+  Content                  30  Calendar event add/get/query, Contact query,
+                              Content query/read/write, Database query/modify,
+                              Account sync, Alarm, Keychain pick
+  Date & time               7  Delay, Time await, Time window, Date pick,
+                              Time pick, Duration pick, Time zone get
+  File & storage           36  File read/write/copy/move/delete/monitor,
+                              FTP, Google Drive, OneDrive, Zip, Storage media
+  Flow                     13  Flow beginning, Flow start/stop, Fork, Go to,
+                              Subroutine, Label, Failure catch, Log append,
+                              Fiber stop/stopped
+  General                  10  Variable set, Expression true?, For each,
+                              Array add/set/remove, Dictionary put/remove,
+                              Android version?, Destructuring assign
+  Interface                66  Dialog message/input/confirm/choice/number/web,
+                              Notification show/interact/posted, Toast show,
+                              Clipboard get/set, Screen orientation, Wallpaper
+                              setup, Widget configure, Inspect layout, Interact,
+                              Quick Settings tile, Key send, Device lock
+  Location                 10  Location at/get/mock/pick/show, Geocoding,
+                              Location provider enabled/set state
+  Messaging                12  SMS send/received/sent, MMS send, Compose
+                              e-mail, Gmail send/unread count, Cloud message
+  Sensor                   15  Ambient light/temperature, Atmospheric pressure,
+                              Acceleration, Orientation, Heart rate, Pedometer,
+                              Proximity, Motion gesture, Significant motion
+  Settings                 24  Ringer mode, Interruptions, Screen brightness,
+                              System setting get/set, System language,
+                              Notification policy, Wallpaper image, Input method
+  Telephony                25  Call incoming/outgoing/answer/end, Dial number,
+                              Call screening, Cell signal, DTMF, USSD,
+                              Subscription pick, Roaming, Mobile network
+  -------------------  ------
+  TOTAL (documented)     418
+
+8.2 Functions available in expressions (104 total, from
+    assets/en/help/function/index.html). These are the expression vocabulary:
+
+  abs, acos, asin, associate, atan, atan2, base64Decode, base64Encode, bearing,
+  bigint, ceil, celsius, char, cliEncode, clock, coalesce, colorRecode, concat,
+  contains, convType, coordFormat, copy, cos, crc32, ctz, date, dateFormat,
+  dateParts, dateParse, declination, disjoint, distance, distinct, durationFormat,
+  exp, except, extend, fahrenheit, fileUri, filter, findAll, floor, glob,
+  hexDecode, hexEncode, indexOf, intersect, jsonDecode, jsonEncode, join, keys,
+  levenshtein, localTime, log, lowerCase, matches, max, md5, mimeType, min,
+  numberFormat, phoneq, phoneFormat, pow, random, replaceAll, reverse, round,
+  runtime, sha1, sha256, shuffle, slice, sift, sin, sizeFormat, sort, split,
+  sqlEncode, sqrt, storage, substr, sum, tan, time, timeMerge, timePart, trim,
+  trunc, type, undead, union, unorm, upperCase, urlDecode, urlEncode, utcTime,
+  uuid4, values, vercmp, xmlDecode, xmlEncode, xpathEncode.
+
+  Expression syntax highlights (from help/examples.html):
+    + var1 = + var2          numeric equality
+    ++ var1 = ++ var2        lexical (text) equality
+    ! var1 = ! var2          boolean equality
+    array[-1]                last element
+    "Today is {Now;dateFormat;MMM dd}"   string interpolation
+    split(text,"\n")         split into array
+    shuffle(split(text,"\n"))[0]          random line
+    +"0x{hexvar}"            parse hex
+    timeMerge(Now,0)         start of day
+
+8.3 Custom interface layout (experimental in the original):
+    XML with Android namespace describing views: AdapterViewFlipper,
+    AnalogClock, Button, CheckBox, Chronometer, FrameLayout, GridLayout,
+    GridView, ImageButton, ImageView, LinearLayout, ListView, ProgressBar,
+    RadioButton, RadioGroup, StackView, Switch, TextClock, TextView,
+    ViewFlipper. Used by "Interface layout update" and "Notification show".
+
+8.4 Monetization / editions:
+    - Free: max 30 running blocks total (across all flows). No limit on
+      inactive saved flows. All features usable if the device supports them.
+    - Premium: one in-app purchase (Google Play billing v8), removes the cap.
+      No separate "Pro" APK. Purchase is tied to the Google account.
+
+================================================================================
+PART 9 - ANDROID COMPONENTS (AS DECLARED IN THE MANIFEST)
+================================================================================
+
+Counts: 94 activities, 40 services, 17 receivers, 4 providers,
+        91 intent filters, 60 meta-data entries.
+
+9.1 Key activities (grouped):
+  Main/editor:     FlowListActivity (launcher), FlowDetailsActivity,
+                   FlowEditActivity, StatementEditActivity
+  Settings/help:   SettingsActivity, AboutActivity, HelpActivity,
+                   PremiumPurchaseActivity, DeauthorizeAccountActivity
+  Community:       CommunityActivity, CommunityProxyActivity,
+                   CategoryFlowListActivity, UserFlowListActivity,
+                   FlowSearchActivity, UploadActivity, UploadDetailsActivity,
+                   ReviewListActivity
+  Import/export:   FlowImportActivity, FlowExportActivity$Data / $Pdf / $Png,
+                   FlowStopAllActivity, FlowShortcutCreateActivity,
+                   FlowShortcutInstallActivity
+  Picker dialogs:  FlowPickActivity, App pick, BluetoothDevicePickActivity,
+                   CalendarPickActivity, CellSitePickActivity, ColorPickActivity,
+                   ComponentPickActivity, IconPickActivity, PackagePickActivity,
+                   PathPickActivity, LocationPickActivity, WifiNetworkPickActivity,
+                   NotificationChannelPickActivity, SubscriptionPickActivity,
+                   InputMethodPickActivity, KeyChainAliasPickActivity,
+                   Date/Time pickers (keypad, calendar, radial, wheel),
+                   Choice/Input/Message/Web dialog activities
+  System hooks:    AppWidgetConfigureActivity(1/2), DreamSettingsActivity,
+                   WallpaperSettingsActivity, AdbPairingActivity,
+                   GoogleAssistantActionActivity, AssistRequestActivity
+
+9.2 Key services:
+  Automation core: AutomateService (foreground; the engine host)
+  System binds:    AutomateAccessibilityService, AccessibilityButtonService,
+                   NotificationListenerService(+KitKat), 9 Quick Settings
+                   tiles (AutomateTileService$Tile1..9),
+                   AutomateVoiceInteractionService, VoiceInteractionSessionService,
+                   AutomateRecognitionService, AutomateInputMethodService,
+                   AutomateCallScreeningService, AutomateInCallService,
+                   AutomateDreamService(+HideClock), AutomateWallpaperService,
+                   AutomateAppWidgetService, AutomateRemoteViewsService
+  Accounts:        GenericAccountAuthenticatorService,
+                   AndroidKeyStoreCompatAccountAuthenticatorService,
+                   MicrosoftAuthenticatorService
+  Libraries:       WorkManager services, Firebase ComponentDiscoveryService,
+                   ML Kit ComponentDiscoveryService, Room invalidation service
+
+9.3 Receivers: BootCompletedReceiver (disabled by default; enabled by the
+    "Run on system startup" setting - note the manifest disables it and the
+    app likely toggles it at runtime), StartServiceReceiver,
+    LocalBroadcastReceiver, AutomateAdminReceiver (device admin),
+    BluetoothDeviceReceiver, AppWidget provider/receiver, plus library ones.
+
+9.4 Providers:
+    AutomateProvider (exported; protected by custom permission
+      com.llamalab.automate.permission.ACCESS_CONTENT_PROVIDER)
+    AutomateFileProvider (private), AutomateSignatureFileProvider (exported),
+    MlKitInitProvider.
+
+9.5 Custom permissions defined by the app:
+    ACCESS_CONTENT_PROVIDER, ACCESS_PRIVILEGED (dangerous),
+    ACCESS_SUPERUSER (dangerous), EXECUTE_SHELL_COMMAND (dangerous),
+    BIND_PRIVILEGED_SERVICE (signature), BIND_LEGACY_SERVICE,
+    REQUEST_INSTALL_PACKAGES.
+
+================================================================================
+PART 10 - PERMISSIONS AND CAPABILITIES
+================================================================================
+
+114 permissions are declared. Grouped by purpose:
+
+  Connectivity/network:
+    INTERNET, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE, CHANGE_WIFI_STATE,
+    CHANGE_NETWORK_STATE, BLUETOOTH, BLUETOOTH_ADMIN, BLUETOOTH_CONNECT,
+    BLUETOOTH_SCAN, NFC, TRANSMIT_IR, com.android.phone.CHANGE_NETWORK_MODE
+  Location:
+    ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, ACCESS_MEDIA_LOCATION,
+    ACCESS_MOCK_LOCATION
+  Telephony/SMS:
+    CALL_PHONE, ANSWER_PHONE_CALLS, PROCESS_OUTGOING_CALLS, READ_PHONE_STATE,
+    READ_PHONE_NUMBERS, READ_SMS, RECEIVE_SMS, SEND_SMS, READ_CALL_LOG,
+    WRITE_CALL_LOG, MANAGE_ONGOING_CALLS
+  Media/camera/sensors:
+    CAMERA, FLASHLIGHT, RECORD_AUDIO, READ_MEDIA_AUDIO/IMAGES/VIDEO,
+    READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE, MANAGE_EXTERNAL_STORAGE,
+    BODY_SENSORS, BODY_SENSORS_BACKGROUND, ACTIVITY_RECOGNITION,
+    android.permission.health.READ_HEART_RATE,
+    android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND
+  Calendar/contacts:
+    READ_CALENDAR, WRITE_CALENDAR, READ_CONTACTS, WRITE_CONTACTS
+  System/overlay/startup:
+    SYSTEM_ALERT_WINDOW, WRITE_SETTINGS, WRITE_SECURE_SETTINGS,
+    CHANGE_CONFIGURATION, DISABLE_KEYGUARD, SET_WALLPAPER, SET_TIME_ZONE,
+    RECEIVE_BOOT_COMPLETED, REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+    SCHEDULE_EXACT_ALARM, WAKE_LOCK, VIBRATE, POST_NOTIFICATIONS,
+    FOREGROUND_SERVICE(+ 8 typed foreground-service permissions),
+    QUERY_ALL_PACKAGES, PACKAGE_USAGE_STATS, GET_ACCOUNTS,
+    KILL_BACKGROUND_PROCESSES, REQUEST_DELETE_PACKAGES,
+    USE_FULL_SCREEN_INTENT, INTERACT_ACROSS_USERS, DUMP, READ_LOGS,
+    SET_PROCESS_LIMIT, SET_VOLUME_KEY_LONG_PRESS_LISTENER,
+    MODIFY_AUDIO_SETTINGS, MODIFY_QUIET_MODE
+  Accounts/billing/third-party integration:
+    AUTHENTICATE_ACCOUNTS, USE_CREDENTIALS, READ_SYNC_SETTINGS,
+    WRITE_SYNC_SETTINGS, GET_PACKAGE_SIZE, com.android.vending.BILLING,
+    com.google.android.c2dm.permission.RECEIVE,
+    com.google.android.providers.gsf.permission.READ_GSERVICES,
+    com.google.android.gm.permission.READ_CONTENT_PROVIDER,
+    com.termux.permission.RUN_COMMAND,
+    net.dinglisch.android.tasker.PERMISSION_RUN_TASKS,
+    net.dinglisch.android.tasker.PERMISSION_SEND_COMMAND,
+    org.adaway.permission.SEND_COMMAND,
+    com.wireguard.android.permission.CONTROL_TUNNELS,
+    cyanogenmod.permission.PUBLISH_CUSTOM_TILE,
+    com.samsung.android.app.routines.permission.READ_ROUTINE_INFO
+  Privilege escalation (optional, requested by specific blocks):
+    android.permission.ACCESS_SUPERUSER, WRITE_SECURE_SETTINGS, DUMP,
+    INTERACT_ACROSS_USERS, plus the app's own ACCESS_PRIVILEGED /
+    EXECUTE_SHELL_COMMAND custom permissions.
+
+NOTE: Declaring a permission does not mean it is granted at install time.
+Dangerous permissions are requested in context when a block needs them. Many
+of these declarations exist to support plug-in interop and are never used by
+a normal user.
+
+================================================================================
+PART 11 - TECHNOLOGY STACK FOUND INSIDE THE APK
+================================================================================
+
+  Language/runtime:   Kotlin (kotlin/ directory with coroutines), Java, 1 DEX
+  UI toolkit:         AndroidX AppCompat, Material Components, Constraint/
+                      Coordinator/Drawer layouts, RecyclerView, ViewPager2,
+                      Preference, Room, WorkManager, Lifecycle, Startup
+  Custom views:       com.llamalab.automate.Flowchart,
+                      OmniDirectionalScrollView, DragLayer,
+                      CheckableFloatingActionButton, AppCompatSearchView
+  Native code:        libimage.so (image processing), libmoreos.so (OS helpers),
+                      libyrf.so, libspake2.so; 4 ABIs (arm64-v8a, armeabi-v7a,
+                      x86, x86_64)
+  Google services:    Play Billing 8.0.0, Firebase Cloud Messaging,
+                      Firebase Installations/DataTransport, Maps API key in
+                      manifest, Google Account auth
+  ML:                 ML Kit barcode scanning + text recognition; AndroidSVG
+                      (com.caverock.androidsvg) for SVG rendering
+  Storage/sync:       Room, SAF (com.llamalab.safs), accounts/sync framework
+  Help system:        Local HTML/CSS/SVG assets inside a WebView
+                      (global-patch.css, fonts.css, icons.css,
+                      AutomateIcons.ttf). Analytics/Performance disabled.
+  Library versions:   recorded in META-INF/*.version (AndroidX, Material,
+                      Kotlin coroutines, Room, WorkManager, etc.)
+
+================================================================================
+PART 12 - VISUAL IDENTITY (EXACT ARTWORK LOCATIONS)
+================================================================================
+
+Application label:  res/values/strings.xml -> <string name="application_name">Automate</string>
+Vendor string:      application_vendor = "LlamaLab"
+
+Launcher icon (adaptive, Android 8+):
+  res/mipmap-v26/ic_launcher_adaptive.xml:
+    <background android:drawable="@mipmap/ic_launcher_adaptive_bg"/>
+    <foreground android:drawable="@mipmap/ic_launcher_adaptive_fg"/>
+    <monochrome android:drawable="@mipmap/ic_launcher_monochrome"/>
+  PNG sources (all densities mdpi/hdpi/xhdpi/xxhdpi/xxxhdpi):
+    res/mipmap-*/ic_launcher_fixed.png          (legacy square icon)
+    res/mipmap-*/ic_launcher_round_fixed.png    (legacy round icon)
+    res/mipmap-*/ic_launcher_adaptive_bg.png    (adaptive background layer)
+    res/mipmap-*/ic_launcher_adaptive_fg.png    (adaptive foreground layer)
+    res/mipmap-*/ic_launcher_monochrome.png     (themed icon layer)
+    res/mipmap-*/ic_launcher_padded.png
+    res/mipmap-*/ic_launcher_shortcut_*.png     (app shortcut icons)
+  Also referenced from res/PT.xml (the manifest's raw icon resource entry).
+
+Wordmark/logo (the "photo" shown in the navigation drawer header):
+  res/drawable/logo_w400dp.xml - a 400x61 dp VECTOR drawing of the word
+  "Automate" in near-black #FF1D1D1B, made of 7 path elements.
+  It is used in res/layout/nav_header_automate.xml as
+  app:srcCompat="@drawable/logo_w400dp" with app:tint="?android:textColorPrimary"
+  (so it turns white in dark theme).
+
+  For "Master Automation", replace this wordmark with a new vector of the
+  same 400x61 proportions reading "Master Automation", or keep the visual
+  style (same weight, same color behavior) with the new text.
+
+Other imagery:
+  res/drawable-nodpi/appwidget_preview.png       - widget preview image
+  assets/en/*.svg (5 files)                       - vector flow-diagram examples:
+      appwidget_example.svg, dream_example.svg,
+      interface_adapter_example.svg, interface_clicked_example.svg,
+      wallpaper_example.svg
+  assets/en/help/block/*.html                     - 421 block help pages with
+                                                    embedded icons/screenshots
+  assets/fonts/AutomateIcons.ttf (71,764 bytes)  - custom icon font
+  assets/icons.css (19,652 bytes)                 - icon font CSS mapping
+  assets/fonts.css, assets/global-patch.css       - help viewer styling
+
+Colors/theme:
+  res/values/colors.xml includes app_icon = #FF000000,
+  appwidget_icon = #FFFFFFFF, full Material color palettes, and night variants
+  (res/values-night/, res/color-night/). The app follows system light/dark
+  theme with tinted toolbar/drawer icons.
+
+RECOMMENDATION FOR THE REBUILD:
+  Use the SAME layout, spacing, icon font, color tokens, and block-card design.
+  Change only: application_name -> "Master Automation", the drawer wordmark,
+  and any user-visible "Automate" string that acts as the brand name. Keep
+  generic explanatory strings (e.g. help text describing what a block does)
+  accurate to the new name.
+
+================================================================================
+PART 13 - BUNDLED DOCUMENTATION / ASSET MAP
+================================================================================
+
+assets/ contains 580 files:
+  assets/en/                       6 top-level files + about/, help/
+  assets/en/about/                 index.html, eula.html (21 KB), licenses.html
+  assets/en/help/                  index.html, flow.html, value.html,
+                                   variable.html, expression.html, examples.html,
+                                   faq.html, premium.html, security.html,
+                                   extensions.html, privacy.html,
+                                   data_deletion.html, safe_mode.html, adb.html,
+                                   unit_conversion.html, appendix.html
+  assets/en/help/block/            421 HTML files (one per block + index)
+  assets/en/help/function/         104 HTML files (one per function + index)
+  assets/en/help/layout/           22 HTML files (one per supported View + index)
+  assets/fonts/                    AutomateIcons.ttf
+  assets/icons.css, fonts.css, global-patch.css
+
+Help index structure (what the Help screen shows):
+  Basics    -> Flow & fiber, Building blocks
+  Advanced  -> Values & literals, Variables, Expressions & operators,
+               Functions, Custom interface layout, Examples
+  Then      -> FAQ, Premium, Security, Extension apps, Privacy policy,
+               Data deletion, Safe mode, ADB, Unit conversion, Appendix
+
+Community links present in help: reddit.com/r/AutomateUser and
+groups.google.com/g/automate-user.
+
+================================================================================
+PART 14 - RECOMMENDED BUILD PLAN (PHASES)
+================================================================================
+
+PHASE 1 - SHELL AND IDENTITY (1-2 weeks)
+  - New Android project, Kotlin, minSdk 21 (or 14 if you truly need parity),
+    targetSdk 36, package com.yourcompany.masterautomation.
+  - Strings, colors, themes, adaptive launcher icon (bg/fg/monochrome layers),
+    navigation drawer header wordmark "Master Automation" (400x61 vector).
+  - FlowListActivity skeleton with RecyclerView, filters, sort, FAB, drawer.
+
+PHASE 2 - FLOW EDITOR (2-4 weeks) - the core UX
+  - Custom Flowchart View: block cards, connector dots, paths, selection,
+    drag/drop from category drawer, zoom/pan via OmniDirectionalScrollView.
+  - StatementEditActivity: three-section editor (Options / Inputs / Outputs)
+    generated from a block definition registry.
+  - Undo/redo, save/load, import/export (.flo, PNG, PDF).
+
+PHASE 3 - ENGINE (3-6 weeks)
+  - Flow model + serializer; Fiber runtime with cooperative scheduling;
+    variable scopes; expression parser and the 104 functions; proceed semantics
+    (Immediately vs When changed); failure handling; boot resume.
+  - AutomateService as a foreground service with a persistent notification.
+
+PHASE 4 - BLOCK LIBRARY (largest phase; prioritize)
+  - Tier 1 (most used): Delay, Flow beginning, Flow start/stop, Variable set,
+    Expression true?, For each, Clipboard get/set, Notification show/posted,
+    Toast show, Dialog message/input/confirm, File read/write/list,
+    HTTP request, App start, App in foreground?, Broadcast send/receive,
+    SMS received/send, Location get/at, Battery level/charging?, Wi-Fi/BT state.
+  - Tier 2: remaining categories in Part 8, in descending popularity.
+  - Tier 3: privileged/root/ADB, plug-ins, custom interface layout, widgets,
+    dream, wallpaper, tiles, voice/IME/call-screening integrations.
+
+PHASE 5 - VALUE-ADDED SCREENS (1-2 weeks)
+  - Settings (access control, backup/restore, startup, logging, notifications),
+    Help screen over local HTML assets, About, Premium purchase (billing v8),
+    Community browse/upload/review.
+
+PHASE 6 - HARDENING
+  - Runtime permission flows, battery-optimization guidance,
+    accessibility/notification-listener setup wizards, safe mode/recovery,
+    localization structure, tests for expression engine and fiber state.
+
+ESTIMATE: A single faithful rebuild of the full 418-block app is a multi-month
+project for an experienced Android team. An AI can produce a strong MVP
+(Phases 1-3 + Tier 1 blocks) in one pass; the remaining blocks are additive.
+
+================================================================================
+PART 15 - THE EXACT PROMPT TO GIVE YOUR AI
+================================================================================
+
+Copy the entire block below and paste it into your AI coding assistant
+(OpenCode, Cursor, Claude Code, Gemini, etc.). It is self-contained: it tells
+the AI to inspect the reference APK, extract the spec itself, and then build
+the clone. The ONLY intentional difference from the reference is the name.
+
+--------------------------------------------------------------------------------
+PROMPT START
+--------------------------------------------------------------------------------
+You are building a faithful clone of a reference Android automation app. Act as a senior Android/Kotlin engineer and work autonomously until the app builds and runs.
+
+REFERENCE INPUT
+- A reference APK is available at:
+  /data/user/0/ai.antigem/files/home/.antigem/uploads/76b122316d41479b/Automate_1.53.2com.llamalab.automate.apk
+- Before writing any code, ANALYZE it with aapt/aapt2/apktool/unzip and produce a written spec file (SPEC.md) covering: package metadata, launcher activity, all activities/services/receivers/providers, permissions, string resources (especially stmt_*_title and stmt_group_*), the bundled documentation under assets/en/help (flow.html, block/index.html, function/index.html, layout/index.html, faq.html, premium.html), and the visual assets (launcher icons in res/mipmap-*, the drawer wordmark res/drawable/logo_w400dp.xml, assets/fonts/AutomateIcons.ttf, assets/icons.css, res/values/colors.xml).
+- A pre-written analysis is also available at:
+  /data/user/0/ai.antigem/files/home/projects/AnamolAgent/Master_Automation_Analysis_and_Prompt.txt
+  Read it first, then verify the important facts against the APK yourself.
+
+PRODUCT GOAL
+- Build an Android app that is functionally, structurally and visually as close to the reference as possible: same screens, same navigation, same flowchart editor, same block catalog, same expression system, same services, same settings, same help content, same iconography and color tokens.
+- The ONLY deliberate change is the brand name: everywhere the reference displays "Automate" as the app name, display "Master Automation" instead. Change the application label, the navigation-drawer wordmark, and brand mentions in About/Help. Do NOT change block names, block behavior, or technical strings.
+- Keep every other detail: 16 block categories, ~418 blocks, 104 expression functions, flow/fiber runtime, Proceed option semantics, free limit of 30 running blocks, Premium purchase flow, export to .flo/PNG/PDF, Community screens, app widget, quick-settings tiles, accessibility service, notification listener, backup/restore, safe mode.
+- Use a NEW applicationId (for example com.masterautomation.app); do not reuse com.llamalab.automate.
+
+MANDATORY ARCHITECTURE / BEHAVIOR
+1. UI process and engine process separated (":ui" suffix for UI components) with a foreground service (AutomateService equivalent) hosting the flow engine.
+2. Core data model: Flow (graph of Blocks), Block (options, input args, output variables, connector dots OK/YES/NO), Fiber (one running instance with its own variables and current-block pointer), Variable, LogEntry.
+3. Flow editor: custom View rendering rounded block cards with icons, titles, connector dots and curved paths; drag from a left drawer with an ExpandableListView of the 16 categories; omnidirectional scroll/zoom; FABs for add block, undo/redo, properties, run; block editor with three sections (compile-time options including Proceed, runtime input expressions, output variable names).
+4. Flow engine: cooperative multitasking, pause on "When changed" conditions, execute one block per step, assign outputs, follow connectors, catch failures, serialize fibers to disk and resume on boot when enabled, persist flow definitions internally, expose a guarded content provider for import/export.
+5. Expression engine: literals, variables, arrays/dictionaries, interpolation "Today is {Now;dateFormat;MMM dd}", operators + ++ !, and all 104 functions listed in Part 8.2 of the analysis file.
+6. Screens: Flow list (cards, running badges, play/stop, search, sort, drawer), Flow details (properties, variables, run log, export), Settings (access control, backup/restore, startup, debug logging, notification channels, storage access), Help (WebView over bundled HTML), About, Premium purchase (Play Billing v8), Community (browse/category/user lists, search, upload, reviews), and all picker/dialog activities listed in Part 9.1.
+7. System integrations: accessibility service, accessibility button, notification listener, 9 quick settings tiles, input method, voice interaction/recognition, call screening/in-call, app widget, dream/screensaver, live wallpaper, boot receiver, exact alarms, WorkManager, account authenticators, FCM, ML Kit barcode+text, Google Play billing.
+8. Permissions: declare the same permission set as the reference (Part 10), request dangerous permissions in context, and implement the access-control/privilege screens.
+9. Visual identity: adaptive launcher icon with background/foreground/monochrome layers, drawer wordmark vector sized 400x61 dp with the same heavy geometric letterforms and #FF1D1D1B color behavior (tint to primary in dark theme), custom icon font for block icons, Material palette from res/values/colors.xml, light/dark themes.
+10. Content: reproduce the bundled help HTML structure (Basics, Advanced, FAQ, Premium, Security, Extensions, Privacy, Data deletion, Safe mode, ADB, Unit conversion, Appendix) and the per-block/per-function pages, with brand text updated to "Master Automation".
+
+ASSET HANDLING
+- If legally permitted (you own the rights or have permission), copy the reference artwork out of the APK: apktool d the reference and take res/mipmap-*/ic_launcher_*.png, res/drawable/logo_w400dp.xml (edit its paths/text to say "Master Automation"), assets/fonts/AutomateIcons.ttf, assets/icons.css, assets/en/**.
+- Otherwise, RECREATE equivalent assets yourself: same dimensions, same visual style, same spacing and colors; do not ship the original trademark logo under the new name.
+
+OUTPUT REQUIREMENTS
+- Create a real Android Studio/Gradle project (Kotlin, AndroidX, Material Components, Room, WorkManager), not just mockups.
+- Generate SPEC.md first, then implement in phases: (1) identity + flow list, (2) flowchart editor + block editor, (3) engine + expressions, (4) block library starting with the Tier-1 list, (5) settings/help/about/community, (6) system integrations.
+- Keep a BLOCKS.md registry generated from assets/en/help/block/index.html so every block has an id, title, category, icon, options, inputs, outputs and help text.
+- Build with ./gradlew assembleDebug and report compile errors until it succeeds.
+- Finish with a short README explaining what is complete and what remains.
+
+IMPORTANT CONSTRAINTS
+- Do NOT reproduce the reference app's trademark or its unmodified logo as your brand; the brand is "Master Automation" only.
+- Do NOT reuse the reference APK's signing key or package id.
+- Functional parity matters more than byte-identical code; write clean original code that produces the same behavior and UI.
+- If a feature depends on signed system privileges or official licensing that cannot be reproduced, implement the same user-facing flow and document the limitation.
+--------------------------------------------------------------------------------
+PROMPT END
+--------------------------------------------------------------------------------
+
+================================================================================
+PART 16 - SHORT VERSION OF THE PROMPT
+================================================================================
+
+For a quick one-line prompt (less detail, same intent):
+
+  "Analyze the APK at /data/user/0/ai.antigem/files/home/.antigem/uploads/76b122316d41479b/Automate_1.53.2com.llamalab.automate.apk with apktool/aapt. Build a faithful Kotlin/Android clone of it: same flowchart editor, same 16 block categories and all blocks/functions, same UI, icons, colors, services, settings and help system, but rename the app to 'Master Automation' everywhere it appears as the brand name. Use a new package id. Follow the full spec in /data/user/0/ai.antigem/files/home/projects/AnamolAgent/Master_Automation_Analysis_and_Prompt.txt."
+
+================================================================================
+PART 17 - ACCEPTANCE CHECKLIST
+================================================================================
+
+[ ]  App label reads "Master Automation" on the launcher and in Settings > About.
+[ ]  Drawer header shows a 400x61 wordmark in the same visual style, with new name.
+[ ]  Adaptive icon has bg/fg/monochrome layers and matches the reference silhouette.
+[ ]  Home = flow list with cards, running badges, search, sort, FAB, drawer.
+[ ]  Editor = pannable flowchart canvas with draggable block cards and paths.
+[ ]  Block picker shows 16 categories; count of blocks matches the registry.
+[ ]  Block editor has Options (with Proceed) / Inputs / Outputs sections.
+[ ]  Engine supports multiple fibers, per-fiber variables, boot resume, log.
+[ ]  Expression engine passes the examples in Part 8.2 and has 104 functions.
+[ ]  Free edition caps running blocks at 30; Premium path exists.
+[ ]  Export produces .flo, PNG and PDF; import reads .flo.
+[ ]  Settings: access control, backup/restore, startup, debug log, channels.
+[ ]  Help screen renders the full HTML documentation tree.
+[ ]  Foreground service notification behaves like the reference.
+[ ]  Accessibility, notification listener, tiles, widget, wallpaper, dream,
+    IME, call screening and voice services are declared and configurable.
+[ ]  No original trademark/logo shipped as the new brand; new package id used.
+
+================================================================================
+PART 18 - HOW THIS ANALYSIS WAS PRODUCED
+================================================================================
+
+Tools: aapt, aapt2, apktool 2.6.1, unzip, python3, keytool on Android/Termux.
+
+Commands (run from a temporary directory):
+  aapt dump badging <APK>                     # identity, permissions, features
+  aapt dump resources <APK>                   # resource table
+  unzip -l <APK>                              # 3,651 entries
+  apktool d -f -o decoded <APK>               # manifest, res, assets, smali
+  keytool -printcert -file original/META-INF/YOUAREFINISHED.RSA
+
+Derived files created during analysis (not part of the original APK):
+  /data/user/0/ai.antigem/files/usr/tmp/apk_analysis/badging.txt
+  /data/user/0/ai.antigem/files/usr/tmp/apk_analysis/filelist.txt
+  /data/user/0/ai.antigem/files/usr/tmp/apk_analysis/docs1.txt
+  /data/user/0/ai.antigem/files/usr/tmp/apk_analysis/docs2.txt
+  /data/user/0/ai.antigem/files/home/decoded/            (full decoded APK)
+
+Counts verified:
+  APK entries .................. 3,651 (res 2,965 / assets 580 / META-INF 73 /
+                                  lib 16 / kotlin 7 / org 2 / root files 8)
+  Resource files ............... 2,965
+  Asset files .................. 580
+  Smali classes ................ 1,282
+  Base strings ................. 7,133
+  Activities ................... 94
+  Services ..................... 40
+  Receivers .................... 17
+  Providers .................... 4
+  Permissions .................. 114
+  Block categories ............. 16
+  Documented blocks ............ 418 (420 stmt_*_title strings)
+  Expression functions ......... 104
+  Help block pages ............. 421
+  Help function pages .......... 104
+  Help layout pages ............ 22
+  Native ABIs .................. 4
+
+END OF DOCUMENT
+================================================================================

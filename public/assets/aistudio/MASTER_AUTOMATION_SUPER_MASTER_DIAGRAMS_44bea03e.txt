@@ -1,0 +1,636 @@
+================================================================================
+MASTER AUTOMATION - SUPER MASTER DIAGRAM BOOK
+VISUAL BLUEPRINT FOR THE COMPLETE ANDROID AUTOMATION APP
+================================================================================
+Document type : Diagram-only companion to the Ultimate Master Prompt
+Final app name: MASTER AUTOMATION (subtitle: Advanced Android Automation Platform)
+Package id    : com.masterautomation.app
+Version       : 1.0 - 20 December 2026
+Location      : /sdcard/Download/Stickers/MASTER_AUTOMATION_SUPER_MASTER_DIAGRAMS.txt
+
+--------------------------------------------------------------------------------
+HOW TO USE THIS FILE
+--------------------------------------------------------------------------------
+This file contains ONLY diagrams and their "How to read" explanations. It is a
+visual companion to:
+  /sdcard/Download/Stickers/SUPER_MASTER_AUTOMATION_ULTIMATE_PROMPT.txt
+  /sdcard/Download/Stickers/SUPER_MASTER_AUTOMATION_ULTIMATE_PROMPT.txt
+  /sdcard/Download/Stickers/MASTER_AUTOMATION_FINAL_SPEC_AND_PROMPT_Phase1to10.txt
+
+Mermaid blocks render in most Markdown viewers. ASCII blocks work everywhere.
+Read each "HOW TO READ" line before the diagram. Together they describe the
+whole app: base automation, cinematic animations, 10 high-craft transitions,
+Star Plaster account-only mode, promo video and the 10 build phases.
+
+BRAND RULE: Every label in every diagram that names the app says
+"Master Automation". Never "Anmol Auto Clicker", "Anmol Automation",
+"Master Roshan" or "Automate" as the brand.
+
+================================================================================
+PART A - THE BIG PICTURE
+================================================================================
+
+DIAGRAM A1 - System context (who talks to the app)
+HOW TO READ: The app sits in the middle. Left = the user and local triggers.
+Right = Android APIs and optional external destinations. Arrows = events/data.
+
+```mermaid
+flowchart LR
+  U[User: taps, gestures, voice] --> APP[MASTER AUTOMATION]
+  LOC[Location / Wi-Fi / Cell / Time] --> APP
+  SEN[Sensor & notification events] --> APP
+  QR[QR / NFC / Deep link / Widget tap] --> APP
+  APP --> D1[Screen: clicks & swipes]
+  APP --> D2[Another workflow via Relay Engine]
+  APP --> D3[Notification / Tile / Widget / Toast]
+  APP --> D4[Share sheet / SMS / E-mail / Webhook - consent]
+  APP --> D5[Paired device - QR/NFC/local network]
+  APP --> D6[Community upload - consent]
+  APP --> D7[Promo video / Flow Cinema playback]
+```
+
+DIAGRAM A2 - High-level architecture (three layers)
+HOW TO READ: Top = UI process. Middle = foreground service + engine. Bottom =
+Android APIs. UI edits definitions; the engine runs fibers. Keep this split.
+
+```mermaid
+flowchart TB
+  subgraph UI["UI process :ui"]
+    FL[Flow list & dashboard]
+    FE[Flow editor canvas]
+    FD[Flow details: log, variables]
+    SET[Settings / access / backup]
+    HLP[Help + Promo video player]
+    CM[Community / templates]
+  end
+  subgraph CORE["Main process - foreground service"]
+    SVC[Automation service]
+    ENG[Engine: flows, fibers, variables, expressions]
+    MOT[Motion director: animation tokens]
+    REL[Relay engine]
+    DB[(Room + internal storage)]
+    PR[Guarded content provider]
+  end
+  subgraph SYS["Android platform"]
+    AC[Accessibility + button]
+    NL[Notification listener]
+    TILE[9 quick tiles]
+    IME[Input method / voice / call screen]
+    WW[Widget / dream / wallpaper]
+    AL[Alarms / boot / WorkManager]
+    SH[Shizuku / optional Root]
+  end
+  FL --> FE & FD & SET & HLP & CM
+  FE --> SVC
+  SVC --> ENG
+  ENG --> MOT & REL & DB
+  ENG --> AC & NL & TILE & IME & WW & AL & SH
+  ENG --> PR
+```
+
+DIAGRAM A3 - Complete module map (everything in one APK)
+HOW TO READ: Branches are feature families. Every box must exist in the final
+app; nothing here is a separate app.
+
+```mermaid
+mindmap
+  root((MASTER AUTOMATION))
+    Core automation
+      Auto clicker single/multi
+      Swipe & gesture paths
+      Profiles history templates
+      Flow editor 16 categories 418 blocks
+      Flow+fiber engine 104 functions
+      Safety Guard Emergency Stop
+    Capability
+      Standard Shizuku Root
+      Capability matrix
+      Diagnostics health monitor
+    Intelligence
+      AI assistant OCR visual match
+      Adaptive recalibration recorder
+      Timeline version control compare
+    Control
+      Queue scheduling battery network orientation
+      Debugger replay recovery profiler
+    Ecosystem
+      Dashboard shortcuts command palette
+      Templates plugins privacy compatibility
+      Community billing
+    Cross-place
+      Relay Engine
+      Deep Link & Handoff Hub
+      Geo/Place triggers
+      Admission flows
+    Cinematic
+      12 animation families A-L
+      10 Wait How Studio transitions
+      Flow Cinema Gesture Constellation
+      Scene Packs Mastery Rings Easter eggs
+      Star Plaster account-only mode
+    Media
+      Promo video Hindi+English captions
+      .flo PNG PDF export
+      Local HTML help
+```
+
+DIAGRAM A4 - Ten-phase roadmap (timeline)
+HOW TO READ: Time flows left to right. Each phase ends with a report + build;
+do not start the next box until the previous one is done.
+
+```mermaid
+timeline
+  title MASTER AUTOMATION - Phase 1 to 10
+  Phase 1 : Identity + clicker/swipe core : graphite theme, icon, wordmark, Hindi/English, floating panel, Emergency Stop
+  Phase 2 : Visual Automation Studio : canvas, 16-category picker, 15 core blocks, variables, Safety Guard
+  Phase 3 : Flow engine + catalog : fiber runtime, Proceed, 104 functions, BLOCKS.md, import/export
+  Phase 4 : Capability modes : Standard/Shizuku/Root, capability matrix, diagnostics, recovery
+  Phase 5 : Smart intelligence : AI assistant, OCR, visual match, recorder, version control
+  Phase 6 : Advanced control : queue, scheduling, debugger, replay, profiler, health
+  Phase 7 : Ecosystem : dashboard, shortcuts, templates, plugins, privacy, compatibility lab
+  Phase 8 : System parity : accessibility, tiles, widget, IME, voice, billing, HTML help, community
+  Phase 9 : Catalog depth + localization : toward 418 blocks, all functions, full animations/transitions, promo
+  Phase 10 : QA + release : tests, 10 reports, final report, APK, known limitations
+```
+
+================================================================================
+PART B - DATA AND EXECUTION
+================================================================================
+
+DIAGRAM B1 - Data model (ER)
+HOW TO READ: FLOW is the saved definition. FIBER is one live run. VARIABLES are
+per-fiber copies. PROFILE holds Phase-1 click/swipe data.
+
+```mermaid
+erDiagram
+  FLOW ||--o{ BLOCK : contains
+  FLOW ||--o{ FIBER : "running instances"
+  FIBER ||--o{ VARIABLE : "own copy"
+  FIBER }o--|| BLOCK : "current pointer"
+  BLOCK ||--o| BLOCK : "OK/NEXT"
+  BLOCK ||--o| BLOCK : "YES/NO"
+  FLOW ||--o{ LOG_ENTRY : writes
+  FLOW ||--o| SCHEDULE : "optional"
+  PROFILE ||--o{ CLICK_POINT : has
+  PROFILE ||--o{ SWIPE_PATH : has
+  ACCOUNT ||--o| ENTITLEMENT : "Star Plaster gate"
+  FLOW ||--o{ VERSION : "history"
+```
+
+DIAGRAM B2 - Fiber lifecycle (state machine)
+HOW TO READ: Pause instead of polling saves battery. Saved fibers resume after
+boot if the user enabled it. Stop is terminal.
+
+```mermaid
+stateDiagram-v2
+  [*] --> Created: Run / Flow start / Fork
+  Created --> Running: start at Flow beginning
+  Running --> Paused: await completion or When changed
+  Paused --> Running: task done / condition changed
+  Running --> Running: follow connector
+  Running --> Stopped: unconnected dot / stop / error
+  Running --> Saved: shutdown (persist state)
+  Saved --> Running: boot with Run on startup
+  Stopped --> [*]
+```
+
+DIAGRAM B3 - One block execution (sequence)
+HOW TO READ: Time downward. The loop repeats once per block. The chosen path
+(OK / YES / NO) is why a flow can loop forever until Safety Guard stops it.
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant UI as Editor
+  participant S as Service
+  participant F as Fiber
+  participant A as Android
+  participant M as Motion director
+  U->>UI: Drag blocks, connect dots, set fields
+  UI->>S: Save flow definition
+  U->>UI: Tap Run
+  S->>F: Create fiber with own variables
+  loop one block per step
+    M->>M: Pulse current block + move fiber comet
+    F->>A: Perform action / check condition
+    A-->>F: OK / YES / NO / error
+    F->>F: Assign outputs, follow path
+  end
+  F-->>S: Stop at unconnected dot / error / stop
+  S-->>UI: Log + notification + badge
+```
+
+DIAGRAM B4 - Block anatomy (ASCII)
+HOW TO READ: An action has one outcome (OK). A decision has two (YES/NO). Three
+config sections: compile-time options, runtime inputs, output variables.
+
+  +---------------------------------------------------+
+  | [icon] Block title (e.g. "Wi-Fi connected?")       |
+  +---------------------------------------------------+
+  | IN o--> incoming path(s)                          |
+  | OPTIONS : Proceed = Immediately | When changed    |
+  | INPUTS  : expressions / literals                  |
+  | OUTPUTS : variable names                          |
+  +---------------------------------------------------+
+  | YES o-->     NO o-->   (decision)                 |
+  | OK  o-->              (action)                   |
+  +---------------------------------------------------+
+
+DIAGRAM B5 - Editor canvas anatomy (ASCII)
+HOW TO READ: Left drawer = 16 categories. Center = pan/zoom flowchart. FABs =
+add, fit view, properties, Emergency Stop. Rounded cards + connector dots.
+
+  +-------------------------------------------------------------+
+  | Toolbar: Master Automation | undo | redo | save | Run | Test |
+  +-------------------------------------------------------------+
+  | Drawer: Apps | Battery | Camera | Concurrency | Connectivity |
+  |         Content | Date | File | Flow | General | Interface   |
+  |         Location | Messaging | Sensor | Settings | Telephony |
+  +----------------------+--------------------------------------+
+  |                      | [Start]-OK->[Click?]-YES->[Swipe]   |
+  |  block search        |                 NO                   |
+  |  drag to canvas      |                  +->[Wait]->[Loop]  |
+  +----------------------+--------------------------------------+
+  | FAB: + | fit | properties | EMERGENCY STOP (never hidden)   |
+  +-------------------------------------------------------------+
+
+DIAGRAM B6 - Expression engine pipeline
+HOW TO READ: Raw text is parsed, variables resolved, 104 functions applied,
+typed result returned. Errors are shown inline, never silently ignored.
+
+```mermaid
+flowchart LR
+  T[Expression text] --> P[Parser: tokens, precedence]
+  P --> V[Variable resolver: per-fiber scope]
+  V --> F[Function registry: 104 functions]
+  F --> TY[Type system: text/number/boolean/array/dict]
+  TY --> R[Result -> block input or output var]
+  P -.-> E[Inline error + red pulse]
+  F -.-> E
+  EX["Example: Today is {Now;dateFormat;MMM dd}"] -.-> P
+```
+
+DIAGRAM B7 - Block catalog tree (16 categories, 418 blocks target)
+HOW TO READ: Counts from the analyzed reference; implement Tier-1 first, then
+expand in this priority order.
+
+```mermaid
+flowchart TB
+  R[418 blocks] --> A[Apps 43]
+  R --> B[Battery & power 17]
+  R --> C[Camera & sound 52]
+  R --> D[Concurrency 7]
+  R --> E[Connectivity 51]
+  R --> F[Content 30]
+  R --> G[Date & time 7]
+  R --> H[File & storage 36]
+  R --> I[Flow 13]
+  R --> J[General 10]
+  R --> K[Interface 66]
+  R --> L[Location 10]
+  R --> M[Messaging 12]
+  R --> N[Sensor 15]
+  R --> O[Settings 24]
+  R --> P[Telephony 25]
+```
+
+DIAGRAM B8 - Standard / Shizuku / Root decision tree
+HOW TO READ: Always start Standard. Escalate only when the capability matrix
+says the operation is unavailable and the user explicitly authorizes it.
+
+```mermaid
+flowchart TD
+  S[Need an operation] --> M[Capability matrix real check]
+  M -->|Available in Standard| ST[Run with least privilege]
+  M -->|Needs elevated| Q{User mode choice?}
+  Q -->|Standard| D[Explain limitation, offer safe alternative]
+  Q -->|Shizuku| SH[Check service + authorization -> run if allowed]
+  Q -->|Root| RO[Check root manager + explicit grant -> run if allowed]
+  SH --> L[Log privileged operation transparently]
+  RO --> L
+  L --> H[Health monitor update]
+```
+
+DIAGRAM B9 - Safety Guard / Emergency Stop (sequence)
+HOW TO READ: Validation happens before run; limits are checked every step.
+Emergency Stop is a separate high-priority path that cannot be blocked by
+animation.
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant G as Safety Guard
+  participant E as Fiber engine
+  participant M as Motion director
+  U->>G: Tap Run
+  G->>G: Validate graph, limits, permissions, import trust
+  alt validation fails
+    G-->>U: Red shake + clear error, no run
+  else valid
+    G->>E: Start fiber with limits
+    loop every block
+      E->>G: Check duration/actions/repeats/loop depth/retries/waits
+      G-->>E: Continue or stop
+    end
+  end
+  U->>G: Long-press / tap Emergency Stop (Hold to Confirm)
+  G->>E: Immediate stop + checkpoint
+  G->>M: Red shockwave + haptic burst (never blocked)
+  G-->>U: "Stopped safely" card
+```
+
+================================================================================
+PART C - CROSS-PLACE SYSTEM
+================================================================================
+
+DIAGRAM C1 - Relay Engine: one place to another
+HOW TO READ: Any event on the left can be relayed to any destination on the
+right. The app draws a visible "relay route" so the user always knows where
+data went. External transfers require consent.
+
+```mermaid
+flowchart LR
+  subgraph EVENTS["Sources - any event"]
+    E1[Block finished]
+    E2[Condition true]
+    E3[Notification received]
+    E4[Geo arrival/departure]
+    E5[QR/NFC/Deep link]
+    E6[Voice command]
+  end
+  R[RELAY ENGINE + visible route UI] --> D1[Notification / Tile / Widget / Toast]
+  R --> D2[Clipboard / Share sheet]
+  R --> D3[Another workflow]
+  R --> D4[SMS / E-mail / Webhook - consent]
+  R --> D5[Paired device: QR/NFC/local network]
+  R --> D6[Community upload - consent]
+  E1 & E2 & E3 & E4 & E5 & E6 --> R
+```
+
+DIAGRAM C2 - Deep Link & Handoff Hub
+HOW TO READ: Every flow/profile has a shareable handle. State travels with the
+handoff so another entry point resumes the same context.
+
+```mermaid
+flowchart TB
+  H[Flow/Profile handle] --> URL[URL / app link]
+  H --> SH[Home-screen shortcut]
+  H --> NOT[Notification action]
+  H --> WID[Widget tap]
+  H --> QR[QR scan / NFC tag]
+  H --> VOICE[Voice command]
+  H --> APP[Another app via share]
+  URL & SH & NOT & WID & QR & VOICE & APP --> HUB[Handoff Hub: resolve + verify]
+  HUB --> LOAD[Load definition + state]
+  LOAD --> RUN[Open editor or run with confirmation]
+```
+
+DIAGRAM C3 - Geo/Place trigger lifecycle
+HOW TO READ: Place triggers are entry conditions, not background promises;
+OEM battery limits are shown honestly in the UI.
+
+```mermaid
+stateDiagram-v2
+  [*] --> Monitoring: user enables a place trigger
+  Monitoring --> Inside: geofence / Wi-Fi / cell / time window matched
+  Inside --> Transition: arrival animation + route preview
+  Transition --> Running: start linked flow (with confirmation)
+  Running --> Outside: exit condition matched
+  Outside --> Monitoring: re-arm
+  Monitoring --> Limited: battery/OEM restriction detected -> show warning
+  Limited --> Monitoring: user re-enables
+```
+
+DIAGRAM C4 - Admission / first-run flow
+HOW TO READ: Cinematic but honest: explain each permission before asking;
+promo video shows once, with SKIP and sound off.
+
+```mermaid
+flowchart TD
+  A[First launch: particle logo assembly] --> B[Language + theme chooser]
+  B --> C[Permission wizard: explanation cards]
+  C --> D[Accessibility / overlay / notification grants]
+  D --> E[Import profile or start blank]
+  E --> F[Promo video: sound OFF + SKIP]
+  F --> G[Dashboard with starter flow]
+  G --> H[Optional local account - Star Plaster]
+```
+
+================================================================================
+PART D - ANIMATION SYSTEM
+================================================================================
+
+DIAGRAM D1 - Motion stack (layers)
+HOW TO READ: Token layer decides how long/what style; renderer layer draws;
+safety layer can cut through everything. Emergency Stop is above all layers.
+
+```mermaid
+flowchart TB
+  T[Tokens: micro 120ms / standard 240ms / emphasis 400ms / cinematic 800ms] --> D[Director: Cinematic / Balanced / Off]
+  D --> R1[Compose animations + MotionLayout]
+  D --> R2[Lottie vector FX]
+  D --> R3[GPU canvas particle FX]
+  R1 & R2 & R3 --> V[Visible UI]
+  S[Reduce Motion / low battery / low-end device / Calm Mode] --> D
+  EM[Emergency Stop - highest priority] --> V
+```
+
+DIAGRAM D2 - Motion mode state machine
+HOW TO READ: User choice + system signal decide the effective mode. Off wins
+over Cinematic. Reduced motion never removes functionality, only decoration.
+
+```mermaid
+stateDiagram-v2
+  [*] --> Balanced
+  Balanced --> Cinematic: user sets Cinematic
+  Balanced --> Off: user sets Off
+  Cinematic --> Reduced: Android Reduce Motion or low battery
+  Reduced --> Cinematic: user re-enables + system allows
+  Off --> Off: system signals ignored
+  Reduced --> Off: user sets Off
+  Cinematic --> Balanced: user sets Balanced
+```
+
+DIAGRAM D3 - Fiber Comet rendering (sequence)
+HOW TO READ: The glowing comet rides the active path in real time; trail color
+= state. This is the signature motion of the editor.
+
+```mermaid
+sequenceDiagram
+  participant E as Fiber engine
+  participant M as Motion director
+  participant C as Canvas
+  E->>M: Current block id + state
+  M->>C: Spotlight halo on current block
+  M->>C: Animate comet along connector path
+  Note over C: Green=OK, Amber=wait, Red=error
+  E->>M: Block finished + next block
+  M->>C: Comet continues; previous block dims
+  E->>M: Stop/error
+  M->>C: Shockwave/glitch or success burst
+```
+
+DIAGRAM D4 - The 10 Wait How Studio transitions (storyboard grid)
+HOW TO READ: Each transition has a trigger, a motion and a place in the app.
+All have Cinematic/Balanced/Off and accessibility announcements.
+
+  +----+-------------------+----------------------------+------------------------+
+  | #  | Name              | Motion                     | Where in app           |
+  +----+-------------------+----------------------------+------------------------+
+  | 01 | Toggle Squash     | circle->pill->circle spring| Safety Guard, modes    |
+  | 02 | Hold to Confirm   | fill 0-100%, drain on exit | Emergency Stop, delete |
+  | 03 | Magnetic Button   | body lean + label parallax | Run FAB, primary CTA   |
+  | 04 | Tab Pill Glide    | leading edge leads spring  | Editor/detail tabs     |
+  | 05 | Skeleton Handoff  | shimmer reveals content    | Lists, marketplace     |
+  | 06 | Button to Progress| pill->bar->Open file pill  | Export/import/backup   |
+  | 07 | Origin-Aware Menu | scales from trigger corner | Overflow/context menus |
+  | 08 | Search Expand     | magnifier->pill + shortcut | Command Palette        |
+  | 09 | Velocity Tilt     | tooltip tilts by velocity  | Timing sliders         |
+  | 10 | Liquid Heart      | bottom-up fill + slosh     | Favorites              |
+  +----+-------------------+----------------------------+------------------------+
+
+DIAGRAM D5 - Cinematic set pieces map
+HOW TO READ: Four wow pieces sit on top of the normal UI; they are cosmetic,
+skippable and never hide errors.
+
+```mermaid
+flowchart LR
+  A[Flow Cinema: run playback as stylized movie] --> Z[User delight]
+  B[Gesture Constellation: draw gesture -> flow graph] --> Z
+  C[Scene Packs: Morning/Gaming/Focus/Travel] --> Z
+  D[Mastery Rings + star Easter egg] --> Z
+  Z --> E[Visible SKIP + Reduce Motion + Calm Mode]
+```
+
+DIAGRAM D6 - Star Plaster account-only gate (state machine)
+HOW TO READ: Account gate is cosmetic-only. Core automation works signed out.
+If sign-out happens mid-effect, exit gracefully.
+
+```mermaid
+stateDiagram-v2
+  [*] --> NoAccount
+  NoAccount --> Explanation: user taps Star Plaster
+  Explanation --> LocalAccount: create offline device profile
+  Explanation --> CloudAccount: optional cloud sign-in with consent
+  LocalAccount --> EntitlementCheck
+  CloudAccount --> EntitlementCheck
+  EntitlementCheck --> StarPlaster: allowed
+  EntitlementCheck --> NoAccount: denied -> normal theme
+  StarPlaster --> TimeFreeze: desaturate + star shards + title card
+  TimeFreeze --> StarPlaster: skip or countdown ends
+  StarPlaster --> NoAccount: signed out mid-effect -> graceful exit
+```
+
+DIAGRAM D7 - Star Plaster effect timeline (ASCII)
+HOW TO READ: Left to right = seconds. Sound and camera move are optional.
+
+  0.0s  0.4s        1.2s             2.5s          3.5s
+  |-----|-----------|----------------|-------------|
+  tap   desaturate  star-shard burst  SLOW-MO ZOOM  shards converge
+        + dust      "STAR PLASTER"    + countdown   + color returns
+                    letters assemble  ticking ring  + motion resumes
+  SKIP available at every point; Calm Mode = static star poster only.
+
+DIAGRAM D8 - Promo video pipeline
+HOW TO READ: The trailer is rendered locally from Flow Cinema; no network
+needed. Captions in Hindi+English; sound off by default.
+
+```mermaid
+flowchart LR
+  FC[Flow Cinema footage] --> CH[Chapters: Core/Studio/Intelligence/Control/Ecosystem/Star]
+  CH --> CAP[Hindi + English captions + voice script]
+  CAP --> P[Player: play/pause/scrub/mute/fullscreen]
+  P --> P1[Show once after admission]
+  P --> P2[Settings / Help / unlock replay]
+  P --> P3[Share clip or still with correct wordmark]
+  P --> RM[Reduce Motion -> static illustrated storyboard]
+```
+
+DIAGRAM D9 - Dashboard wireframe (ASCII)
+HOW TO READ: Living cards with counters, rings and health aura. Emergency Stop
+stays pinned. Widgets reorder with lift-and-drop physics.
+
+  +--------------------------------------------------------------+
+  | Master Automation      search | command palette | profile     |
+  +--------------------------------------------------------------+
+  | [HEALTH AURA: green/amber/red border]                         |
+  +----------------+----------------+----------------+------------+
+  | Active fibers  | Next run clock | Success rate   | Favorites  |
+  | animated count | hand sweep     | sparkline      | liquid     |
+  |                |                |                | hearts     |
+  +----------------+----------------+----------------+------------+
+  | Running flows list - shimmer handoff on load                  |
+  | [play] [pause] [debug] [relay route]                          |
+  +--------------------------------------------------------------+
+  | FAB: + New flow | Watch promo | EMERGENCY STOP (pinned)        |
+  +--------------------------------------------------------------+
+
+DIAGRAM D10 - Privacy & plugin boundary
+HOW TO READ: Plugins get an allowlisted API surface. Privacy Center shows
+exactly what is stored and what (if anything) left the device.
+
+```mermaid
+flowchart TB
+  APP[MASTER AUTOMATION core] --> PL[Plugin sandbox: manifest + declared capabilities]
+  PL --> API[Allowlisted API only: no arbitrary code]
+  APP --> PC[Privacy Control Center]
+  PC --> I1[Permission purposes]
+  PC --> I2[Local storage contents]
+  PC --> I3[AI / network status]
+  PC --> I4[Import/export + recording status]
+  PC --> I5[Clear data + backups]
+  APP --> SH[Share sheet / webhook: explicit consent gate]
+```
+
+================================================================================
+PART E - QUALITY AND RELEASE
+================================================================================
+
+DIAGRAM E1 - Testing pyramid
+HOW TO READ: Many fast unit tests at bottom, fewer device tests at top. Motion
+and promo are tested like any other feature - with real results.
+
+```mermaid
+flowchart TB
+  T[Unit: timing, engine, expressions, OCR match, queue, scheduler, recovery] --> I
+  I[Integration: execution, import/export, scheduling, permissions, capability] --> UI
+  UI[UI: dashboard, editor, timeline, debugger, privacy, themes, Hindi/English] --> R
+  R[Reliability: pause/stop, restart, rotation, revoked perms, invalid flows] --> P
+  P[Performance: startup, large flows, OCR, memory, battery] --> M
+  M[Motion + promo QA: frame rate, reduced motion, photosensitivity, playback]
+```
+
+DIAGRAM E2 - Build & release pipeline
+HOW TO READ: Phase reports gate the build. No secrets in the repo. The final
+APK is built in Android Studio and handed to the user.
+
+```mermaid
+flowchart LR
+  P1[Phase 1-9 reports + builds] --> P10[Phase 10 QA + final report]
+  P10 --> DOC[README, FEATURE_MATRIX, KNOWN_LIMITATIONS, TEST_REPORT]
+  DOC --> APK[Android Studio release APK - no keys exposed]
+  APK --> USER[Give to user / Google Assistant for publishing]
+  APK --> CHECK[Verify brand name Master Automation everywhere]
+```
+
+DIAGRAM E3 - Acceptance gate (21 points, condensed)
+HOW TO READ: All 21 must be answered honestly. "Partial" and "unsupported"
+are valid answers; "passed" without a test is not.
+
+  +------------------------------------------------------------------+
+  | 1 Brand Master Automation         | 12 Intelligence honest       |
+  | 2 Click/swipe core works          | 13 Control/scheduling tested  |
+  | 3 Coordinates + timing            | 14 Ecosystem verified         |
+  | 4 Floating controls               | 15 Parity/limits documented   |
+  | 5 Profiles + history              | 16 Hindi + English            |
+  | 6 Studio works                    | 17 3 themes work              |
+  | 7 Blocks/vars/loops               | 18 Layout customization       |
+  | 8 Safety Guard + E-Stop           | 19 Data survives migration    |
+  | 9 Standard without Root/Shizuku   | 20 Real build/test reports    |
+  | 10 Elevated modes accurate        | 21 Source + docs, no secrets  |
+  | 11 Diagnostics show real states   |                               |
+  +------------------------------------------------------------------+
+
+================================================================================
+END OF DIAGRAM BOOK - MASTER AUTOMATION - ALL SYSTEMS INCLUDED
+================================================================================

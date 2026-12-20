@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>MASTER AUTOMATION — Offline Help</title>
+<style>
+  body { background:#17191C; color:#D8DCE1; font-family:sans-serif; padding:18px; line-height:1.55; }
+  h1 { color:#8BA99A; font-size:22px; margin-bottom:4px; }
+  h2 { color:#788FA5; font-size:16px; margin-top:20px; border-bottom:1px solid #373D44; padding-bottom:4px; }
+  .card { background:#22262B; border:1px solid #373D44; border-radius:10px; padding:12px; margin:10px 0; }
+  code { background:#2C3137; color:#C49A62; padding:2px 6px; border-radius:4px; }
+  small { color:#858D96; }
+</style>
+</head>
+<body>
+  <h1>MASTER AUTOMATION</h1>
+  <small>Advanced Android Automation Platform — Offline Help Guide (English)</small>
+
+  <h2>1. Basics</h2>
+  <div class="card">
+    Use <b>Clicker</b> and <b>Swipe</b> for single-point, multi-point, sequential, and custom-path gesture automation. Enable Accessibility and Overlay permissions explicitly in Permission Center before running live sessions.
+  </div>
+
+  <h2>2. Flow &amp; Fiber Cooperative Engine</h2>
+  <div class="card">
+    A <b>Flow</b> is a saved graph of blocks. A <b>Fiber</b> is one running instance with isolated variables. <code>Proceed = IMMEDIATELY | WHEN_CHANGED</code> prevents wasted battery cycles. A transparent 30-running-block indicator is shown inside the Hub.
+  </div>
+
+  <h2>3. Expression Engine (104 Functions)</h2>
+  <div class="card">
+    Supports numeric coercion (<code>+a = +b</code>), text equality (<code>++a = ++b</code>), boolean logic (<code>!a = !b</code>), negative indexing (<code>array[-1]</code>), hex parsing (<code>+"0xFF"</code>), and interpolation (<code>"Today is {Now;dateFormat;MMM dd}"</code>). Includes math, text, collections, dates, crypto (<code>md5</code>, <code>sha1</code>, <code>sha256</code>, <code>crc32</code>), JSON, XML, URL, base64, geo (<code>distance</code>, <code>bearing</code>), and formatting helpers.
+  </div>
+
+  <h2>4. 16-Category Block Catalog (418 Target)</h2>
+  <div class="card">
+    Categories: Apps (43), Battery &amp; Power (17), Camera &amp; Sound (52), Concurrency (7), Connectivity (51), Content (30), Date &amp; Time (7), File &amp; Storage (36), Flow (13), General (10), Interface (66), Location (10), Messaging (12), Sensor (15), Settings (24), Telephony (25). Each block is transparently labeled Supported, Permission Req., Limited, or Roadmap.
+  </div>
+
+  <h2>5. Security, Privacy &amp; Safe Mode</h2>
+  <div class="card">
+    Zero hidden telemetry. Zero password capture (<code>canRetrieveWindowContent = false</code>). Zero dynamic executable loading. External Relay destinations require explicit user consent. Protected banking/lock/DRM screens are always respected. Emergency Stop is never blocked by animations or account gates.
+  </div>
+
+  <h2>6. Shizuku / ADB &amp; Optional Root</h2>
+  <div class="card">
+    Standard Mode requires neither Shizuku nor Root. Optional Shizuku and read-only Root diagnostics live isolated under Studio &rarr; Integrations.
+  </div>
+
+  <h2>7. Star Plaster &amp; Calm Mode</h2>
+  <div class="card">
+    Switch Motion Mode (<code>Cinematic</code> / <code>Balanced</code> / <code>Off</code>) or toggle <b>Calm Mode</b> in Settings to replace bursts with static posters. Star Plaster uses an optional local-offline device profile and never blocks core automation.
+  </div>
+
+  <h2>8. About MASTER AUTOMATION</h2>
+  <div class="card">
+    Version 10.0.0 &bull; Offline-first local Room v3 &amp; DataStore persistence &bull; Optional consent-gated AI draft assistant &bull; Bilingual English &amp; Hindi UI.
+  </div>
+</body>
+</html>

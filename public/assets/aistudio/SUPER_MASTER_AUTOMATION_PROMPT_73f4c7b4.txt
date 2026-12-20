@@ -1,0 +1,1324 @@
+================================================================================
+MASTER AUTOMATION
+FINAL COMPLETE PRODUCT SPEC + REFERENCE APK ANALYSIS + FULL AI BUILD PROMPT
+TEN-PHASE MASTER DEVELOPMENT PLAN (PHASE 1 THROUGH PHASE 10)
+================================================================================
+Document version : 2.1 (corrected naming edition)
+Date             : 20 December 2026
+Language         : English (intended for an AI coding agent / Android Studio team)
+Final app name   : MASTER AUTOMATION
+Subtitle         : Advanced Android Automation Platform
+
+--------------------------------------------------------------------------------
+0. HOW TO USE THIS FILE
+--------------------------------------------------------------------------------
+This single file merges two sources into one authoritative specification:
+
+  SOURCE A (your new idea):
+  /data/user/0/ai.antigem/files/home/.antigem/uploads/489dd68a4a8f4028/ANAMOL_AUTOMATION_COMPLETE_MASTER_SPEC.txt
+  /sdcard/Download/ANAMOL_AUTOMATION_COMPLETE_MASTER_SPEC.txt
+  -> the 6-phase "Anmol Automation" product vision (auto clicker, swipe,
+     visual studio, Shizuku/Root, smart intelligence, monitoring, ecosystem).
+
+  SOURCE B (the APK analysis you asked me to do earlier):
+  /data/user/0/ai.antigem/files/home/projects/AnamolAgent/Master_Automation_Analysis_and_Prompt.txt
+  -> full reverse-analysis of Automate v1.53.2 (com.llamalab.automate):
+     16 categories, 418 documented blocks, 104 expression functions, 94
+     activities, 40 services, 114 permissions, flow/fiber runtime, visual
+     identity, architecture diagrams and a ready AI prompt.
+
+  MERGE RESULT:
+  - One continuous Android Studio project, NOT ten separate apps.
+  - One final brand: MASTER AUTOMATION (see naming rule in Part 1).
+  - A 10-phase roadmap (Parts 9.1 - 9.10) that combines BOTH sources.
+  - One complete copy-paste prompt from start to end (Part 12), plus a short
+    version (Part 13), plus acceptance criteria (Part 15).
+
+Give this file to your developers / AI agent. They should read it fully
+before writing code, then follow the 10 phases in order.
+
+--------------------------------------------------------------------------------
+1. NAMING RULE (HIGHEST PRIORITY - READ FIRST)
+--------------------------------------------------------------------------------
+The final application name is EXACTLY:
+
+    MASTER AUTOMATION
+
+Subtitle / tagline (optional but recommended):
+
+    Advanced Android Automation Platform
+
+The following older or incorrect names MUST NOT appear anywhere user-facing -
+not in the launcher label, app title, splash screen, settings, help,
+documentation, package display name, or build output:
+
+    ANAMOL AUTO CLICKER   (oldest internal name from Source A)
+    ANAMOL AUTOMATION     (the name in Source A - now SUPERSEDED)
+    MASTER ROSHAN         (an incorrect draft name - now SUPERSEDED)
+    Automate              (the reference app's trademark - do not reuse)
+
+Use a NEW application id, for example: com.masterautomation.app
+Do NOT reuse com.llamalab.automate (reference app) or any old package name.
+
+Brand assets must say "Master Automation". Keep the same visual STYLE as the
+reference where useful (premium graphite identity from Source A, adaptive
+icon layers and wordmark proportions from Source B), but with the new text.
+
+--------------------------------------------------------------------------------
+2. PRODUCT VISION (MERGED)
+--------------------------------------------------------------------------------
+MASTER AUTOMATION is an offline-first, user-controlled Android automation
+platform. It starts as a precise auto clicker and swipe automation tool, then
+grows into a full visual automation studio where users build, test, schedule,
+monitor, debug and reuse workflows - with the breadth of a general-purpose
+Android automation engine.
+
+It combines:
+
+  - Single-point and multi-point auto clicking with millisecond timing.
+  - Swipe and gesture automation with configurable paths.
+  - User-selected screen coordinates and visual markers.
+  - Floating control panel with Start / Pause / Resume / Stop / Emergency Stop.
+  - Visual block-based workflow editor (flowchart canvas) with connectors.
+  - A flow + fiber execution model: one flow definition, many concurrent
+    fibers, each with its own variables (from Source B).
+  - Variables, conditions, loops, expressions, custom/reusable blocks.
+  - A large block catalog: 16 categories, ~418 blocks, 104 expression
+    functions modeled on the reference app (Source B).
+  - OCR and visual-element recognition using permitted Android access.
+  - Optional AI workflow drafting assistant (offline core stays offline).
+  - Three capability modes: Standard, Shizuku, optional Root.
+  - Diagnostics Center, capability matrix, safety guard, execution history,
+    replay, debugger, recovery, and privacy controls.
+  - Offline-first operation; online features only where genuinely useful.
+  - Hindi and English localization.
+  - Minimal, premium, customizable "Graphite Dark" interface.
+
+The app must be practical, stable, understandable and maintainable. It must
+not promise impossible Android capabilities. Behavior depends on Android
+version, OEM restrictions, permissions and the available automation interface.
+
+--------------------------------------------------------------------------------
+3. DESIGN IDENTITY (MERGED)
+--------------------------------------------------------------------------------
+3.1 Primary identity (from Source A): "Minimal Premium Graphite Dark"
+    - Clean, modern, restrained, professional.
+    - Avoid clutter, excessive gradients, bright colors and pure-white sheets.
+    - Smooth, subtle transitions; no distracting animation.
+
+    Suggested dark palette:
+      Background      #17191C
+      Card            #22262B
+      Elevated        #2C3137
+      Sage accent     #8BA99A
+      Slate blue      #788FA5
+      Amber           #C49A62
+      Primary text    #B7BDC4
+      Secondary text  #858D96
+      Border          #373D44
+
+    Light mode: soft warm-gray surfaces, not pure white.
+    Theme options: Dark / Light / Follow System.
+    Layout presets: Default Premium, Compact, Comfortable, Dashboard, Minimal.
+    Users can customize dashboard widgets, ordering and quick actions.
+
+3.2 Reference-derived identity details (from Source B):
+    - Adaptive launcher icon with three layers: background, foreground,
+      monochrome (themed icon). Provide mdpi/hdpi/xhdpi/xxhdpi/xxxhdpi PNGs.
+    - Drawer header wordmark: a 400 x 61 dp vector with heavy geometric
+      letterforms in #FF1D1B (near-black), tinted to textColorPrimary so it
+      turns light in dark theme. Draw "Master Automation" instead of the old
+      word.
+    - Custom icon font for block icons (~70 KB TTF) plus an icon CSS/token map.
+    - Material palette from colors.xml; block cards with rounded corners,
+      colored header, icon, title and connector dots.
+    - Editor signature layout: left drawer with ExpandableListView of block
+      categories, central pannable/zoomable canvas, FAB cluster, toolbar with
+      undo/redo/save/run.
+
+3.3 UI quality rules:
+    - Consistent spacing, typography, icons, cards and navigation.
+    - Responsive across screen sizes/densities.
+    - Accessible labels and readable contrast; no clipped content.
+    - Clear permission explanations; Emergency Stop always easy to reach.
+
+--------------------------------------------------------------------------------
+4. PLATFORM, LANGUAGE AND TECHNOLOGY
+--------------------------------------------------------------------------------
+Primary platform : Android phones.
+Build tooling   : Android Studio + Gradle. Primary compatibility device:
+                  Redmi 12 5G, Android 15, ARM64. Test other versions where
+                  APIs genuinely exist.
+Languages UI    : Hindi + English, switchable in Settings; all important
+                  screens, errors and help localized consistently.
+
+Preferred stack (Source A):
+  Kotlin, Jetpack Compose, Material 3, MVVM, Clean Architecture, Coroutines +
+  Flow/StateFlow, Room, DataStore, Dependency Injection, modular Gradle.
+
+Stack observed in the reference APK (Source B), use where it helps:
+  Kotlin + coroutines, AndroidX AppCompat/Material, custom Views for the
+  flowchart (Flowchart, OmniDirectionalScrollView, DragLayer), Room,
+  WorkManager, Lifecycle, Preference, native libraries for imaging, ML Kit
+  (barcode + text), Google Play Billing v8, FCM, account authenticators,
+  WebView-delivered local HTML help.
+
+Engineering rules:
+  - No main-thread blocking; no leaks; no duplicate background jobs.
+  - Respect lifecycle; structured concurrency; optimized DB queries.
+  - Efficient image/OCR processing; low battery overhead.
+  - Clear separation of UI / domain / data / platform integrations.
+  - Every feature must declare explicit supported / unsupported behavior.
+
+--------------------------------------------------------------------------------
+5. REFERENCE APK ANALYSIS SUMMARY (THE "APK WORK" YOU ASKED TO ADD)
+--------------------------------------------------------------------------------
+5.1 Identity of the analyzed file
+  File              : Automate_1.53.2com.llamalab.automate.apk
+  Size              : 14,122,538 bytes
+  Package           : com.llamalab.automate  (DO NOT REUSE)
+  Version           : 1.53.2, versionCode 266
+  minSdk / targetSdk: 14 / 36 (Android 16)
+  Launcher          : com.llamalab.automate.FlowListActivity
+  Icon              : @mipmap/ic_launcher_adaptive (res/PT.xml raw entry)
+  ABIs              : arm64-v8a, armeabi-v7a, x86, x86_64
+
+5.2 Security / provenance warning (important)
+  The APK is NOT signed with the official LlamaLab key. It is signed by
+  CN=youarefinished, OU=android, O=Google, L=LA, ST=California, C=US,
+  SHA1withRSA, 1024-bit RSA; JAR entries META-INF/YOUAREFINISHED.RSA/.SF,
+  repack timestamp 2026-08-22. This is a third-party MODIFIED/REPACKAGED
+  build (likely premium-unlocked). Treat it as untrusted. Use its design as
+  a reference only; do not install it on a primary device and do not copy its
+  trademark, logo or paid-unlock behavior.
+
+5.3 Scale of the reference
+  APK entries       : 3,651 (res 2,965 / assets 580 / META-INF 73 / lib 16)
+  Smali classes     : 1,282 (single DEX)
+  Base strings      : 7,133
+  Components        : 94 activities, 40 services, 17 receivers, 4 providers
+  Permissions       : 114
+  Block categories  : 16
+  Documented blocks : 418 (420 stmt_*_title strings)
+  Expression funcs  : 104
+  Help pages        : 421 block + 104 function + 22 layout HTML files
+  Native libs       : libimage.so, libmoreos.so, libyrf.so, libspake2.so
+
+5.4 Core concept to reuse (flow + fiber)
+  FLOW   = saved graph of blocks ("source code" of the automation).
+  BLOCK  = one action or one decision; connector dots: OK/NEXT, YES, NO.
+  FIBER  = one running instance of a flow, with its own variables and a
+           pointer to the current block. Many fibers can run simultaneously.
+  PROCEED option = merges "event trigger" and "condition check" into one
+           block (Immediately vs When changed) - crucial for battery life.
+  Fibers are serialized to storage and resume after boot if configured.
+
+5.5 Block categories and counts (replicate as target catalog)
+  Apps 43 | Battery & power 17 | Camera & sound 52 | Concurrency 7 |
+  Connectivity 51 | Content 30 | Date & time 7 | File & storage 36 |
+  Flow 13 | General 10 | Interface 66 | Location 10 | Messaging 12 |
+  Sensor 15 | Settings 24 | Telephony 25    (TOTAL 418 documented)
+
+  Representative blocks:
+    Apps - App start, App decision, Broadcast send/receive, Shell command
+    Battery - Battery level?, Reboot, Doze mode, Keep awake
+    Camera/sound - Take picture, Barcode scan, Speak, Audio record, Vibrate
+    Connectivity - Wi-Fi/Bluetooth/NFC/HTTP/Ping/USB/Wake-on-LAN
+    Content - Calendar, Contacts, Database, Account sync, Alarm
+    File/storage - File read/write/monitor, FTP, Drive, OneDrive, Zip
+    Flow - Flow beginning, Flow start/stop, Fork, Go to, Subroutine,
+           Failure catch, Log append, Fiber stop
+    General - Variable set, Expression true?, For each, Array/Dictionary ops
+    Interface - Dialogs, Notifications, Toast, Clipboard, Screen orientation,
+                Wallpaper, Widget, Inspect layout, Interact, Key send
+    Location - Location at/get/mock, Geocoding, provider state
+    Messaging - SMS send/received, MMS, Gmail, Cloud message
+    Sensor - Light, Temperature, Pressure, Acceleration, Heart rate, Pedometer
+    Settings - Ringer mode, Brightness, System setting, Language, Wallpaper
+    Telephony - Call incoming/outgoing/answer, DTMF, USSD, Cell signal
+
+5.6 Expression functions (104) - implement the same vocabulary
+  abs, acos, asin, associate, atan, atan2, base64Decode, base64Encode,
+  bearing, bigint, ceil, celsius, char, cliEncode, clock, coalesce,
+  colorRecode, concat, contains, convType, coordFormat, copy, cos, crc32,
+  ctz, date, dateFormat, dateParts, dateParse, declination, disjoint,
+  distance, distinct, durationFormat, exp, except, extend, fahrenheit,
+  fileUri, filter, findAll, floor, glob, hexDecode, hexEncode, indexOf,
+  intersect, jsonDecode, jsonEncode, join, keys, levenshtein, localTime,
+  log, lowerCase, matches, max, md5, mimeType, min, numberFormat, phoneq,
+  phoneFormat, pow, random, replaceAll, reverse, round, runtime, sha1,
+  sha256, shuffle, slice, sift, sin, sizeFormat, sort, split, sqlEncode,
+  sqrt, storage, substr, sum, tan, time, timeMerge, timePart, trim, trunc,
+  type, undead, union, unorm, upperCase, urlDecode, urlEncode, utcTime,
+  uuid4, values, vercmp, xmlDecode, xmlEncode, xpathEncode.
+
+  Syntax examples: +a = +b (numeric), ++a = ++b (text), !a = !b (boolean),
+  array[-1], "Today is {Now;dateFormat;MMM dd}", split(text,"\n"),
+  shuffle(split(text,"\n"))[0], +"0x{hexvar}", timeMerge(Now,0).
+
+5.7 System integrations found in the reference (target parity list)
+  Foreground service + fiber scheduler; accessibility service and button;
+  notification listener; 9 quick-settings tiles; input method; voice
+  interaction/recognition; call screening + in-call service; app widget;
+  dream/screensaver; live wallpaper; boot receiver; exact alarms; WorkManager;
+  account authenticators (generic, keychain, Microsoft); FCM;
+  Play Billing v8; ML Kit barcode/text; guarded content provider;
+  import/export as .flo / PNG / PDF; Community flow sharing; local HTML help.
+
+--------------------------------------------------------------------------------
+6. DIAGRAM GUIDE (ALL DIAGRAMS EXPLAINED)
+--------------------------------------------------------------------------------
+DIAGRAM 6.1 - High-level architecture (Mermaid)
+
+```mermaid
+flowchart TB
+  subgraph UI["UI process (:ui)"]
+    FL["FlowList / flow list, drawer"]
+    FE["Flow editor: Flowchart View + block editor"]
+    FD["Flow details: properties, log, variables"]
+    SET["Settings / access control / backup"]
+    HLP["Help + About (WebView over local HTML)"]
+    CM["Community: browse / upload / reviews"]
+  end
+  subgraph CORE["Main process"]
+    SVC["Foreground automation service"]
+    ENG["Engine: flows, fibers, variables, expressions"]
+    DB["Room + internal storage: flows, fiber state, settings"]
+    PR["Guarded content provider"]
+  end
+  subgraph SYS["Android integrations"]
+    AC["Accessibility + button"]
+    NL["Notification listener"]
+    TILE["Quick settings tiles x9"]
+    IME["Keyboard / voice / call screening"]
+    WW["Widget / dream / wallpaper"]
+    AL["Alarms / boot / WorkManager"]
+  end
+  FL --> FE & FD & SET & HLP & CM
+  FE --> SVC
+  SVC --> ENG --> DB
+  ENG --> AC & NL & TILE & IME & WW & AL & PR
+```
+HOW TO READ: Top box = what the user sees (separate ":ui" process). Middle
+box = engine hosted by a foreground service. Bottom box = Android APIs. Arrows
+mean "starts/calls/reads-writes". The UI edits definitions; the service runs
+fibers. This separation must be kept.
+
+DIAGRAM 6.2 - Process and storage boundary (ASCII)
+
+  +------------------------------+     +----------------------------+
+  | Process com.masterautomation.app |  | Process ...app:ui          |
+  |  Foreground service + engine |<---->|  List / Editor / Settings  |
+  |  Fibers, variables, Room DB  |Binder|  Help, Community          |
+  +---------------+--------------+     +----------------------------+
+                  v
+  +--------------------------------------------------------------+
+  | Internal storage: flows, saved fibers, settings, history,     |
+  | custom blocks, templates, logs, backups                       |
+  +--------------------------------------------------------------+
+
+HOW TO READ: two processes; Binder between them; private disk below. The
+provider is the controlled door for import/export and other apps.
+
+DIAGRAM 6.3 - Automation end-to-end sequence (Mermaid)
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant UI as Flow editor
+  participant S as Service
+  participant E as Fiber
+  participant D as Android
+  U->>UI: Drag blocks, connect dots, set fields
+  UI->>S: Save flow definition
+  U->>UI: Tap Run
+  S->>E: Create fiber (own variables)
+  loop one block per step
+    E->>D: Perform action / check condition
+    D-->>E: OK / YES / NO / error
+    E->>E: Assign outputs, follow path
+  end
+  E-->>S: Stop at unconnected dot / error / stop command
+  S-->>UI: Log + notification + badge
+```
+HOW TO READ: time flows downward; the loop repeats once per block; the path
+choice is why flows can loop forever.
+
+DIAGRAM 6.4 - Navigation map (Mermaid)
+
+```mermaid
+flowchart LR
+  L[Flow list] --> E[Flow editor] --> B[Block picker 16 groups]
+  L --> D[Flow details: log, variables, export]
+  L --> S[Settings] --> A[Access control / backup / language]
+  L --> H[Help] --> X[Local HTML docs]
+  L --> C[Community] --> U[Upload / reviews]
+  L --> P[Profiles: clicks & swipes]
+  E --> T[Timeline editor / debugger]
+```
+HOW TO READ: L is home; the drawer and FAB lead everywhere; the editor opens
+the 16-category picker and the timeline/debugger.
+
+DIAGRAM 6.5 - Flow list screen (ASCII)
+
+  +----------------------------------------------------------+
+  | Toolbar: "Master Automation", search, overflow           |
+  | Drawer: Flows | Profiles | Community | Settings | Help    |
+  +----------------------------------------------------------+
+  | Filters: All | Running | Recent      Sort options        |
+  +----------------------------------------------------------+
+  | Flow cards: [icon] Name   [RUNNING]   [play] [stop]       |
+  +----------------------------------------------------------+
+  | FAB + : New workflow / Import / New click profile         |
+  +----------------------------------------------------------+
+
+HOW TO READ: the home screen. Cards show state; FAB creates.
+
+DIAGRAM 6.6 - Flow editor screen (ASCII)
+
+  +----------------------------------------------------------+
+  | Toolbar: name, undo/redo, save, Run, Test, Debug          |
+  +----------------------------------------------------------+
+  | Drawer: 16 categories (expandable list of blocks)        |
+  +----------------------------------------------------------+
+  | Pan/zoom canvas (Flowchart)                              |
+  |  [Start]--OK-->[Click?]--YES-->[Swipe]                    |
+  |                   NO                                      |
+  |                    +-->[Wait]-->[Loop]                    |
+  +----------------------------------------------------------+
+  | FABs: add block | fit view | properties | Emergency Stop  |
+  +----------------------------------------------------------+
+
+HOW TO READ: the signature screen. Pan/zoom canvas, category drawer, FABs,
+rounded block cards with connector dots.
+
+DIAGRAM 6.7 - Data model (Mermaid ER)
+
+```mermaid
+erDiagram
+  FLOW ||--o{ BLOCK : contains
+  FLOW ||--o{ FIBER : "running instances"
+  FIBER ||--o{ VARIABLE : "own copy"
+  FIBER }o--|| BLOCK : "current pointer"
+  BLOCK ||--o| BLOCK : "OK/NEXT"
+  BLOCK ||--o| BLOCK : "YES/NO"
+  FLOW ||--o{ LOG_ENTRY : writes
+  PROFILE ||--o{ CLICK_POINT : has
+  PROFILE ||--o{ SWIPE_PATH : has
+```
+HOW TO READ: Flow is the definition; Fiber is a live run; Variables are
+per-fiber; Click/Swipe profiles are the Phase-1 data.
+
+DIAGRAM 6.8 - Fiber lifecycle (Mermaid state)
+
+```mermaid
+stateDiagram-v2
+  [*] --> Created: Run / Flow start / Fork
+  Created --> Running: start at Flow beginning
+  Running --> Paused: await completion or "When changed"
+  Paused --> Running: task done / condition changed
+  Running --> Running: follow connector
+  Running --> Stopped: unconnected dot / stop / error
+  Running --> Saved: shutdown (persist state)
+  Saved --> Running: boot with "Run on startup"
+  Stopped --> [*]
+```
+HOW TO READ: pause instead of polling saves battery; shutdown resumes.
+
+DIAGRAM 6.9 - Block anatomy (ASCII)
+
+  +-------------------------------------------+
+  | [icon] Block title (e.g. "Wi-Fi connected?") |
+  +-------------------------------------------+
+  | IN o-->  incoming path(s)                  |
+  | OPTIONS: Proceed = Now | When changed      |
+  | INPUTS : expressions / literals            |
+  | OUTPUTS: variable names                    |
+  +-------------------------------------------+
+  | YES o-->   NO o-->   (decision)            |
+  | OK  o-->             (action)              |
+  +-------------------------------------------+
+
+HOW TO READ: action = one outcome; decision = YES/NO; three config sections.
+
+DIAGRAM 6.10 - Example clicker flow (ASCII)
+
+  [Flow beginning] --OK--> [Click point 1] --OK--> [Wait 200 ms]
+         --OK--> [Text exists? "OK"] --YES--> [Swipe path A]
+                                --NO--> [Toast: not found] --OK--+
+                                                                  v
+                                          (loop back to Click point 1)
+
+HOW TO READ: arrows are paths; loop is intentional; decision uses OCR/text.
+
+--------------------------------------------------------------------------------
+7. FEATURE INVENTORY (COMPLETE UNION OF BOTH SOURCES)
+--------------------------------------------------------------------------------
+7.1 Phase-1 clicker features (Source A, 20 items): single-point click,
+    multi-point click, on-screen coordinate pick, coordinate entry, ms
+    interval, repetitions, session duration, continuous run with stop
+    conditions, start/pause/resume/stop, floating panel, point markers,
+    edit/move/duplicate/delete points, save/load profiles, rename/organize,
+    per-profile timing, start delay, inter-action delay, random timing,
+    progress + elapsed time, Emergency Stop.
+    Swipe: start/end positions, duration, interval, multiple paths, profile
+    storage, preview, edit/remove, combined click+swipe sequences.
+
+7.2 Studio features (Source A): drag/drop node editor, connectors, zoom/pan,
+    duplicate/delete, validation, save/rename/duplicate/import/export, test
+    run, undo/redo; 15 core block types (click, multi-click, swipe, wait,
+    loop, if/else, set/read variable, text condition, screen condition,
+    start/end, stop, error handling, notification, custom block); variables
+    (text/number/boolean/structured), scoping, custom blocks with params,
+    run/test/pause/resume/step/debug, safety limits (duration, actions,
+    repeats, loop depth, retries, waits, per-workflow and global), Emergency
+    Stop, pre-execution validation.
+
+7.3 Capability features (Source A Phase 3): Standard / Shizuku / Root modes,
+    capability matrix with real runtime statuses, Diagnostics Center
+    (accessibility, overlay, notifications, foreground service, Shizuku,
+    Root, battery, Android version, engine, DB), duplicate/conflict/session
+    detection, checkpoints, safe recovery, DB integrity, backup validation,
+    safe migrations, privacy and transparent logs.
+
+7.4 Intelligence features (Source A Phase 4): AI workflow assistant, smart
+    OCR, visual element recognition, smart if/else engine, adaptive automation
+    (screen/orientation/coordinate recalibration), local suggestions, workflow
+    recorder, timeline editor, reusable components, version control, workflow
+    comparison, dependency manager. (12 features)
+
+7.5 Advanced features (Source A Phase 5): multi-workflow manager, action
+    queue, smart scheduling, battery-aware, network-aware, orientation-aware,
+    visual debugger, execution replay, failure recovery, performance profiler,
+    health monitor, smart error explanation. (12 features)
+
+7.6 Ecosystem features (Source A Phase 6): custom dashboard, shortcuts +
+    command palette, offline-first template marketplace, plugin developer SDK,
+    privacy control center, compatibility lab. (6 features)
+
+7.7 Reference-engine features (Source B): 16 categories / 418 blocks / 104
+    functions, fiber runtime, Proceed semantics, failure catch, fork,
+    subroutine, 10+ picker dialogs, local HTML help tree, import/export
+    .flo/PNG/PDF, free 30-running-block cap + Premium, app widget, quick
+    tiles, dream, wallpaper, IME, voice, call screening, accounts, FCM,
+    billing, guarded content provider, Community screens.
+
+--------------------------------------------------------------------------------
+8. SAFETY, PERMISSIONS AND ANDROID LIMITATIONS
+--------------------------------------------------------------------------------
+All automation must be transparent and user-controlled.
+
+Required:
+  - Explain each permission before requesting it.
+  - Show automation status visibly; keep Emergency Stop reachable.
+  - Enforce duration/action/repetition/retry/loop/wait limits.
+  - Stop safely on permission revocation or service disconnect.
+  - Do not bypass secure screens or Android protections.
+  - Do not access another app's protected data without authorization.
+  - Do not secretly record screens/input or collect passwords/form contents.
+  - Do not auto-execute imported workflows or silently run privileged ops.
+  - Use least privilege; log privileged operations explicitly.
+  - Core automation must work offline; online AI/templates are optional and
+    require explicit consent before any data transfer.
+
+Android constraints to state honestly:
+  Accessibility, overlays, screen capture, foreground services, background
+  scheduling and privileged operations are restricted. OEM battery managers
+  can interrupt runs. Secure screens may be inaccessible. Shizuku is NOT
+  unrestricted Root. Root depends on device/root manager/authorization.
+  Never promise universal compatibility or uninterrupted background execution.
+
+--------------------------------------------------------------------------------
+9. THE TEN-PHASE DEVELOPMENT ROADMAP
+--------------------------------------------------------------------------------
+ONE project. Work phase by phase. Do not start phase N+1 until phase N has a
+completion report, a successful Gradle build and honest test status.
+
+9.1 PHASE 1 - FOUNDATION, IDENTITY AND CORE CLICKER
+  Goal: offline auto-click/swipe core with final "Master Automation" branding.
+  Deliverables:
+    - Android Studio/Gradle project, Kotlin, applicationId com.masterautomation.app,
+      minSdk chosen for real API support, target current stable SDK.
+    - Splash/app label "Master Automation", subtitle string, graphite theme,
+      adaptive launcher icon (bg/fg/monochrome), Hindi+English resources.
+    - Single/multi click points, on-screen coordinate picker, markers,
+      edit/move/duplicate/delete, ms interval, repetitions, duration,
+      start delay, inter-action delay, random variation, progress/elapsed.
+    - Swipe start/end, duration, interval, multiple paths, preview, combined
+      click+swipe, profiles save/load/rename/categorize, local history.
+    - Foreground service, floating overlay controls, Start/Pause/Resume/
+      Stop/Emergency Stop, permission explanation screens.
+  Exit: PHASE_1_COMPLETION_REPORT.md, unit tests for timing, build passes.
+
+9.2 PHASE 2 - VISUAL AUTOMATION STUDIO
+  Goal: turn clicks/swipes into a visual block editor.
+  Deliverables:
+    - Flowchart canvas (custom View or Compose) with rounded block cards,
+      connector dots, paths, zoom/pan/select/duplicate/delete.
+    - Left drawer with the 16-category block picker; drag to add.
+    - 15 core block types from Source A; variables (set/read/compare),
+      text/screen conditions, if/else, loops, custom blocks with params.
+    - Workflow save/rename/duplicate/import/export, test run, undo/redo.
+    - Safety Guard: max duration/actions/repeats/loop depth/retries/waits,
+      per-workflow and global limits, pre-execution validation, Emergency Stop.
+    - Timeline editor basics synchronized with graph.
+  Exit: PHASE_2 report, editor UI tests, engine unit tests.
+
+9.3 PHASE 3 - FLOW ENGINE, EXPRESSIONS AND BLOCK CATALOG
+  Goal: the real execution engine (this is the APK-derived core).
+  Deliverables:
+    - Flow/Block/Fiber/Variable/LogEntry model + serializer.
+    - Cooperative fiber scheduler, one block per step, output assignment,
+      connector following, failure catch, fork/subroutine, persistence to
+      disk and boot resume.
+    - Block editor with three sections: compile-time options (incl. Proceed
+      = Immediately / When changed), runtime input expressions, output vars.
+    - Expression parser + all 104 functions from Part 5.6; interpolation,
+      +/++/! equality, arrays/dictionaries, indexing.
+    - Block registry (BLOCKS.md) generated from the 16 categories; implement
+      Tier-1 blocks first (Delay, Flow beginning/start/stop, Variable set,
+      Expression true?, For each, Clipboard, Notification, Toast, Dialogs,
+      File read/write/list, HTTP request, App start/foreground, Broadcast,
+      SMS, Location, Battery, Wi-Fi/Bluetooth), then expand toward 418.
+    - Guarded content provider for import/export; .flo / PNG / PDF export.
+  Exit: PHASE_3 report, expression test suite, fiber resume test.
+
+9.4 PHASE 4 - CAPABILITY MODES, DIAGNOSTICS AND RELIABILITY
+  Goal: Standard / Shizuku / Root without making them mandatory.
+  Deliverables:
+    - Three modes; official Shizuku API integration with service/authorization
+      state handling; optional Root detection/authorization for supported ops.
+    - Capability matrix derived from REAL runtime checks (Available,
+      Permission Required, Service Disconnected, Authorization Required,
+      Unsupported, Restricted, Error).
+    - Diagnostics Center: accessibility, overlay, notification, foreground
+      service, Shizuku, Root, battery, Android version, engine, storage/DB;
+      run/recheck/copy report/clear history.
+    - Reliability: duplicate/conflict detection, checkpoints, interrupted
+      session recovery with user confirmation, DB integrity, backup
+      validation, safe migrations, transparent privileged logs.
+  Exit: PHASE_4 report, capability tests, privacy audit.
+
+9.5 PHASE 5 - SMART INTELLIGENCE AND WORKFLOW EVOLUTION
+  Goal: easier creation, understanding, validation, maintenance (12 features).
+  Deliverables:
+    AI workflow assistant (natural language -> editable draft, consent before
+    external transfer, never auto-execute); smart OCR (permitted sources,
+    exact/partial match, confidence, timeout); visual element recognition
+    (user images, threshold, preview, manual confirmation, no protected-screen
+    bypass); smart if/else (text, visual, variable, timer, permission, network,
+    battery, workflow status); adaptive automation (screen/orientation/coordinate
+    recalibration with confirmation); local suggestions; workflow recorder
+    (explicit start/stop, exclude sensitive fields); timeline editor full;
+    reusable components; workflow version control + comparison; dependency
+    manager with pre-execution report.
+  Exit: PHASE_5 report, OCR/matching tests, recorder privacy check.
+
+9.6 PHASE 6 - ADVANCED CONTROL, SCHEDULING AND MONITORING
+  Goal: advanced control, debugging, recovery (12 features).
+  Deliverables:
+    Multi-workflow manager (categories, favorites, tags, search, conflicts);
+    action queue (reorder, pause/cancel); smart scheduling (one-time/repeating,
+    start/end conditions, next run, duplicate detection, Android scheduling
+    APIs, Doze-aware honesty); battery-aware policies; network-aware blocks;
+    orientation-aware profiles; visual debugger (highlight current/prev/next,
+    breakpoints, step, inspect variables/loops); execution replay (inspection
+    by default, screenshots only with authorization); failure recovery
+    (retries, timeouts, fallbacks, checkpoints, manual recovery); performance
+    profiler; health monitor; smart error explanations with codes and logs.
+  Exit: PHASE_6 report, scheduling and debugger tests.
+
+9.7 PHASE 7 - ECOSYSTEM, PRIVACY AND CUSTOMIZATION
+  Goal: finish the product surface (6 features).
+  Deliverables:
+    Custom dashboard (widgets, sections, quick actions, favorites, stats,
+    restore defaults); advanced shortcuts + searchable command palette +
+    supported home-screen shortcuts; offline-first template marketplace
+    (built-ins, categories, preview/import/export, validate imports, never
+    auto-run); plugin developer SDK (manifest, version compatibility, declared
+    capabilities, explicit approval, allowlisted APIs, enable/disable/remove,
+    docs, no arbitrary unrestricted code); Privacy Control Center (permission
+    purposes, storage, AI/network status, plugin perms, import/export and
+    recording status, clear data, backups); Compatibility Lab (Android,
+    resolution, density, orientation, modes, dependencies, results with real
+    checks).
+  Exit: PHASE_7 report, plugin validation tests, privacy audit.
+
+9.8 PHASE 8 - REFERENCE-PARITY SYSTEM INTEGRATIONS
+  Goal: add the deep Android integrations that made the reference powerful.
+  Deliverables:
+    Accessibility service + accessibility button; notification listener;
+    9 quick-settings tiles; input method; voice interaction/recognition;
+    call screening + in-call service; app widget (+configure activity);
+    dream/screensaver (+settings); live wallpaper (+settings); boot receiver,
+    exact alarms, WorkManager; account authenticators (generic, keychain,
+    Microsoft); local HTML help tree (Basics/Advanced/FAQ/Premium/Security/
+    Extensions/Privacy/Data deletion/Safe mode/ADB/Unit conversion/Appendix);
+    Community browse/category/user lists, search, upload, reviews; Free cap
+    of 30 running blocks and a Premium purchase flow via Play Billing v8;
+    per-block help pages generated from the block registry.
+  Exit: PHASE_8 report, integration checklist, billing sandbox test.
+
+9.9 PHASE 9 - CATALOG DEPTH AND LOCALIZATION
+  Goal: move from Tier-1 toward the full 418-block / 104-function catalog.
+  Deliverables:
+    - Implement remaining blocks by category priority: Interface (66),
+      Connectivity (51), Camera & sound (52), Apps (43), File & storage (36),
+      Content (30), Telephony (25), Settings (24), Battery (17), Sensor (15),
+      Flow (13), Messaging (12), General (10), Location (10), Concurrency (7),
+      Date & time (7). Every block: id, title, category, icon, options, inputs,
+      outputs, help page, unit test.
+    - Complete expression function coverage verified against the 104 list.
+    - Full Hindi + English localization of screens, errors, help and block
+      titles; theme switching (Dark/Light/System); layout presets.
+    - Custom icon font and wordmark string "Master Automation" everywhere.
+  Exit: PHASE_9 report, BLOCKS.md with counts, localization test.
+
+9.10 PHASE 10 - QUALITY ASSURANCE, DOCUMENTATION AND RELEASE
+  Goal: verify, document and ship.
+  Deliverables:
+    - Unit tests (timing, engine, conditions, variables, OCR, visual match,
+      queue, scheduler, recovery, compatibility, plugin validation, DB
+      migrations); integration tests (execution, import/export, scheduling,
+      permissions, capability checks, recovery); UI tests (dashboard, panel,
+      editor, timeline, debugger, privacy, compatibility, settings, themes,
+      Hindi/English); reliability tests (pause/resume/stop, Emergency Stop,
+      app restart, rotation, revoked perms, service disconnect, storage errors,
+      invalid workflows, excessive loops, duplicate schedules, large history);
+      performance tests (startup, large workflows, OCR, memory, battery).
+    - Primary device: Redmi 12 5G, Android 15, ARM64; distinguish emulator
+      from physical device honestly.
+    - Required docs: README.md, PHASE_1..PHASE_10_COMPLETION_REPORT.md,
+      FINAL_COMPLETION_REPORT.md, FEATURE_MATRIX.md, ARCHITECTURE.md,
+      BUILD_INSTRUCTIONS.md, PERMISSIONS_AND_PRIVACY.md, SHIZUKU_SETUP.md,
+      ROOT_SETUP.md, PLUGIN_DEVELOPER_GUIDE.md, TROUBLESHOOTING.md,
+      TEST_REPORT.md, KNOWN_LIMITATIONS.md, CHANGELOG.md.
+    - Final APK built in Android Studio; no secrets/signing keys exposed;
+      Play Store listing assets with the name "Master Automation".
+  Exit: FINAL_COMPLETION_REPORT.md and release candidate APK.
+
+--------------------------------------------------------------------------------
+10. DEVELOPMENT WORKFLOW FOR THE AI / TEAM
+--------------------------------------------------------------------------------
+Before modifying:
+  1. Inspect repository and git status. 2. Read previous phase report.
+  3. Identify existing architecture/conventions. 4. Write a concise plan.
+  5. Identify risks and DB changes. 6. Commit or back up before major changes.
+
+During implementation:
+  Work incrementally by module; preserve working code; add tests per feature;
+  run relevant tests after each change; keep docs current; do not begin next
+  phase until current phase has a report and build/test status.
+
+After each phase:
+  Gradle build, unit tests, available integration/UI tests, static analysis;
+  fix critical errors; verify APK output if possible; report failed/untested
+  items honestly; create commit/backup. No risky all-at-once rewrite.
+
+--------------------------------------------------------------------------------
+11. FINAL RELEASE ACCEPTANCE CRITERIA (21 POINTS)
+--------------------------------------------------------------------------------
+1. App branded "Master Automation" everywhere; no old name visible.
+2. Core click/swipe works within Android constraints.
+3. Coordinate selection and timing controls work.
+4. Floating controls work where permissions allow.
+5. Profiles and local history work.
+6. Visual Automation Studio works.
+7. Blocks, variables, conditions, loops, custom blocks work.
+8. Safety Guard and Emergency Stop work.
+9. Standard mode works without Root or Shizuku.
+10. Shizuku/Root capabilities accurately detected and optional.
+11. Diagnostics and capability matrix show real states.
+12. Phase 5 intelligence implemented or clearly documented as limited.
+13. Phase 6 controls, scheduling, monitoring, recovery tested.
+14. Phase 7 dashboard, shortcuts, templates, plugin, privacy, compatibility
+    verified.
+15. Phase 8 system integrations and Phase 9 catalog/localization complete or
+    explicitly listed as limitations.
+16. Hindi and English supported.
+17. Dark, Light, Follow System themes work.
+18. Layout customization works.
+19. Existing user data preserved through migrations.
+20. Critical issues fixed; build/test reports accurate.
+21. Source code and all documentation delivered; no secrets exposed.
+
+Final deliverables: Android Studio source project; release APK; build
+instructions; README; feature matrix; 10 phase reports; final test report;
+known limitations; release notes.
+
+--------------------------------------------------------------------------------
+12. COMPLETE COPY-PASTE AI BUILD PROMPT (START TO END)
+--------------------------------------------------------------------------------
+Copy EVERYTHING between the two marker lines and paste it into your AI coding
+agent (OpenCode, Cursor, Claude Code, Gemini, Android Studio AI, etc.).
+
+>>>>>>>>>>>>>>>>>>>>>>>>>> PROMPT START >>>>>>>>>>>>>>>>>>>>>>>>>>
+
+You are a senior Android/Kotlin engineer. Build and maintain ONE complete, coherent, professional, offline-first Android automation platform called "Master Automation". Work autonomously, phase by phase, until the project builds, is tested, and is documented. The development team will open the result in Android Studio / Play tooling and publish it later.
+
+FIRST - READ YOUR INPUTS (do not skip)
+1. Read this entire specification file; it is the authoritative source:
+   /sdcard/Download/Stickers/MASTER_AUTOMATION_FINAL_SPEC_AND_PROMPT_Phase1to10.txt
+2. Also read the two original sources it merges:
+   - /sdcard/Download/ANAMOL_AUTOMATION_COMPLETE_MASTER_SPEC.txt
+     (the 6-phase Anmol Automation vision: clicker, swipe, visual studio,
+      Shizuku/Root, smart intelligence, monitoring, ecosystem)
+   - /data/user/0/ai.antigem/files/home/projects/AnamolAgent/Master_Automation_Analysis_and_Prompt.txt
+     (full reverse-analysis of the reference APK)
+3. A reference APK is available for verification:
+   /data/user/0/ai.antigem/files/home/.antigem/uploads/76b122316d41479b/Automate_1.53.2com.llamalab.automate.apk
+   Use aapt/aapt2/apktool/unzip to verify metadata, component lists,
+   permissions, block categories (assets/en/help/block/index.html),
+   functions (assets/en/help/function/index.html), strings (stmt_*_title,
+   stmt_group_*), and visual assets (res/mipmap-*, res/drawable/logo_w400dp.xml,
+   assets/fonts/AutomateIcons.ttf, assets/icons.css, res/values/colors.xml).
+   Write SPEC.md from your findings before coding.
+4. SECURITY NOTE: that APK is signed by "CN=youarefinished" (third-party
+   repack), not the official developer. Use it only as a design reference.
+   Do NOT copy its trademark, logo, package id, or premium bypass.
+
+NAMING - NON-NEGOTIABLE
+- Final app name: MASTER AUTOMATION. Subtitle: Advanced Android Automation Platform.
+- Never show these as brand: "Anmol Auto Clicker", "Anmol Automation",
+  "Master Roshan", "Automate". Replace all of them with "Master Automation".
+- New applicationId, e.g. com.masterautomation.app. Never com.llamalab.automate.
+- Deliver adaptive launcher icon (background/foreground/monochrome layers)
+  and a 400x61 dp vector wordmark reading "Master Automation" in the same heavy
+  geometric style and #FF1D1B color behavior as the reference wordmark.
+- Keep the "Minimal Premium Graphite Dark" identity from the spec:
+  #17191C background, #22262B card, #2C3137 elevated, #8BA99A sage,
+  #788FA5 slate, #C49A62 amber, #B7BDC4 primary text, #858D96 secondary,
+  #373D44 border. Dark / Light / Follow System themes.
+
+WHAT TO BUILD - ONE PROJECT, TEN PHASES
+This is one continuous Android Studio/Gradle project, NOT ten apps. Do not
+create a new repository or app for later phases. Do not discard prior work.
+Work in this exact order and produce a completion report after each phase:
+
+PHASE 1 - Foundation, identity and core auto clicker.
+  Kotlin project, graphite theme, Hindi+English, adaptive icon, wordmark.
+  Single/multi click with on-screen coordinate picking and markers; ms
+  interval, repetitions, duration, start delay, inter-action delay, random
+  timing, progress/elapsed; swipe start/end/duration/interval/multiple paths,
+  preview, combined click+swipe; profile save/load/rename/categorize; local
+  history; foreground service; floating overlay with Start/Pause/Resume/
+  Stop/Emergency Stop; permission explanation screens.
+
+PHASE 2 - Visual Automation Studio.
+  Flowchart canvas with rounded block cards, connector dots, paths, zoom/pan,
+  select/duplicate/delete; left drawer with 16-category block picker; 15 core
+  block types (click, multi-click, swipe, wait, loop, if/else, set/read var,
+  text condition, screen condition, start/end, stop, error handling,
+  notification, custom block); variables text/number/boolean/structured with
+  scope; custom reusable blocks with params; save/rename/duplicate/import/
+  export; test run; undo/redo; timeline editor basics; Safety Guard with max
+  duration/actions/repeats/loop depth/retries/waits, per-workflow and global
+  limits, pre-execution validation, Emergency Stop.
+
+PHASE 3 - Flow engine, expressions and block catalog.
+  Implement Flow/Block/Fiber/Variable/LogEntry model and serializer. Fibers
+  run cooperatively, one block per step, own variables, follow connectors,
+  assign outputs, catch failures, fork/subroutine, persist to disk and resume
+  on boot. Block editor has three sections: compile-time options (including
+  Proceed = Immediately / When changed), runtime input expressions, output
+  variable names. Expression parser + ALL 104 functions listed in Part 5.6 of
+  the spec (abs, jsonEncode, dateFormat, split, md5, ... ) plus interpolation
+  "Today is {Now;dateFormat;MMM dd}" and +/++/! equality. Generate BLOCKS.md
+  from the 16 categories (418 documented blocks in the reference) and
+  implement Tier-1 blocks first (Delay, Flow beginning/start/stop, Variable
+  set, Expression true?, For each, Clipboard, Notification show/posted, Toast,
+  Dialogs, File read/write/list, HTTP request, App start/foreground,
+  Broadcast, SMS, Location, Battery, Wi-Fi/Bluetooth), then expand.
+  Guarded content provider; export .flo / PNG / PDF; import .flo.
+
+PHASE 4 - Capability modes, diagnostics, reliability.
+  Standard / Shizuku / Root modes. Official Shizuku API with service and
+  authorization handling; optional Root only for supported operations, always
+  explicit and logged. Capability matrix from REAL runtime checks (Available,
+  Permission Required, Service Disconnected, Authorization Required,
+  Unsupported, Restricted, Error). Diagnostics Center for accessibility,
+  overlay, notifications, foreground service, Shizuku, Root, battery,
+  Android version, engine, storage/DB; run/recheck/copy report/clear history.
+  Duplicate/conflict/session detection, checkpoints, user-confirmed recovery,
+  DB integrity, backup validation, safe migrations, transparent logs.
+
+PHASE 5 - Smart intelligence and workflow evolution (12 features).
+  AI workflow assistant (natural language -> editable draft; show before
+  saving; consent before external transfer; no mandatory API key; never auto-
+  execute); smart OCR (permitted accessibility info or explicitly authorized
+  capture; exact/partial match; confidence; timeout; respect secure screens);
+  visual element recognition (user images, threshold, multiple matches,
+  preview, manual confirmation); smart if/else (text, visual, variable, timer,
+  permission, network, battery, workflow status); adaptive automation
+  (screen/orientation changes, invalid coordinates, recalibration suggestion
+  with confirmation); local suggestions; workflow recorder (explicit start/
+  stop, never secret, exclude passwords/sensitive fields); timeline editor;
+  reusable components; workflow version control + comparison; dependency
+  manager with pre-execution report.
+
+PHASE 6 - Advanced control, scheduling and monitoring (12 features).
+  Multi-workflow manager (categories, favorites, search, tags, recent, status,
+  conflict prevention); action queue (reorder, pause/resume/cancel); smart
+  scheduling (one-time/repeating, start/end conditions, next run, duplicate
+  detection, Android scheduling APIs, Doze/battery honesty); battery-aware
+  policies; network-aware conditions; orientation-aware profiles; visual
+  debugger (current/previous/next highlight, breakpoints, step, inspect
+  variables/loops); execution replay (inspection by default, screenshots only
+  with authorization, never auto-replay); failure recovery (retries, timeouts,
+  fallbacks, checkpoints, manual recovery); performance profiler; health
+  monitor; smart error explanation with code/module/causes/safe-retry and
+  preserved technical logs.
+
+PHASE 7 - Ecosystem, privacy and customization (6 features).
+  Custom dashboard (widgets, reorder, quick actions, favorites, stats, restore
+  defaults); advanced shortcuts + searchable Command Palette + home-screen
+  shortcuts; offline-first template marketplace (built-ins, categories,
+  preview/import/export, validate imports, never auto-execute); Plugin
+  Developer SDK (manifest, version compatibility, declared capabilities,
+  explicit approval, allowlisted APIs, enable/disable/remove, diagnostics,
+  documented API, no arbitrary unrestricted code); Privacy Control Center
+  (permission purposes, local storage, AI/network status, plugin permissions,
+  import/export/recording status, clear data, backups); Compatibility Lab
+  (Android version, resolution, density, orientation, permissions, modes,
+  dependencies, results: Compatible / With limitations / Permission required /
+  Unsupported / Needs recalibration / Error).
+
+PHASE 8 - Reference-parity system integrations.
+  Accessibility service + accessibility button; notification listener;
+  9 quick-settings tiles; input method; voice interaction and recognition;
+  call screening + in-call service; app widget + configure activity; dream/
+  screensaver + settings; live wallpaper + settings; boot receiver, exact
+  alarms, WorkManager; account authenticators (generic, AndroidKeyStore,
+  Microsoft); local HTML help tree (Basics, Advanced, FAQ, Premium, Security,
+  Extensions, Privacy, Data deletion, Safe mode, ADB, Unit conversion,
+  Appendix) rendered in a WebView; Community browse/category/user lists,
+  search, upload, reviews; Free edition limit of 30 running blocks + Premium
+  purchase with Google Play Billing v8; per-block help pages generated from
+  BLOCKS.md.
+
+PHASE 9 - Catalog depth and localization.
+  Implement remaining blocks toward the full 418 catalog, in this priority:
+  Interface 66, Connectivity 51, Camera & sound 52, Apps 43, File & storage
+  36, Content 30, Telephony 25, Settings 24, Battery & power 17, Sensor 15,
+  Flow 13, Messaging 12, General 10, Location 10, Concurrency 7, Date & time 7.
+  Every block: id, title, category, icon, options, inputs, outputs, help page,
+  unit test. Verify all 104 expression functions. Complete Hindi + English
+  localization of screens, errors, help and block titles; Dark/Light/System
+  themes; layout presets (Default Premium, Compact, Comfortable, Dashboard,
+  Minimal). Custom icon font and "Master Automation" wordmark everywhere.
+
+PHASE 10 - QA, documentation and release.
+  Run unit, integration, UI, reliability and performance tests as described in
+  Part 9.10. Primary test device Redmi 12 5G, Android 15, ARM64; be honest
+  about emulator vs physical device. Produce README.md, PHASE_1..PHASE_10_
+  COMPLETION_REPORT.md, FINAL_COMPLETION_REPORT.md, FEATURE_MATRIX.md,
+  ARCHITECTURE.md, BUILD_INSTRUCTIONS.md, PERMISSIONS_AND_PRIVACY.md,
+  SHIZUKU_SETUP.md, ROOT_SETUP.md, PLUGIN_DEVELOPER_GUIDE.md,
+  TROUBLESHOOTING.md, TEST_REPORT.md, KNOWN_LIMITATIONS.md, CHANGELOG.md.
+  Build the release APK. Never expose signing keys, passwords, API secrets or
+  tokens. Report failed and untested items honestly; never claim zero bugs or
+  untested features as passed.
+
+ENGINEERING RULES
+  Kotlin + Jetpack Compose (or AndroidX Views where a custom canvas is
+  better), Material 3, MVVM, Clean Architecture, Coroutines + Flow/StateFlow,
+  Room, DataStore, DI, modular Gradle. No main-thread blocking, no leaks, no
+  duplicate background jobs, lifecycle-aware, structured concurrency, safe
+  Room migrations preserving user data, validated JSON/template imports.
+  Separate UI / domain / data / platform layers. Every feature declares
+  supported and unsupported behavior.
+
+SAFETY RULES
+  Explain permissions before requesting; visible automation status; Emergency
+  Stop always reachable; enforce all limits; stop on permission loss; no
+  secure-screen bypass; no protected app data without authorization; no secret
+  recording; no password/form collection; no auto-execution of imported
+  workflows; no silent privileged operations; least privilege; offline core;
+  explicit consent for any external data transfer. Never claim universal
+  compatibility or uninterrupted background execution.
+
+WORKFLOW
+  Before each phase: inspect git status, read prior report, identify existing
+  architecture, write a short plan, identify DB changes, back up/commit.
+  During: incremental modules, add tests, run them, update docs.
+  After: Gradle build, tests, static analysis, fix critical errors, verify APK,
+  write the phase completion report honestly, commit. Do not start the next
+  phase early. No all-at-once rewrite.
+
+FINAL ANSWER TO USER
+  Return: the complete Android Studio source tree, the built APK, SPEC.md,
+  BLOCKS.md, all 10 phase reports, the final test report, known limitations,
+  and a short note listing what is fully implemented vs partially vs
+  unsupported. Confirm that the app name is "Master Automation" everywhere.
+
+<<<<<<<<<<<<<<<<<<<<<< PROMPT END <<<<<<<<<<<<<<<<<<<<<<
+
+--------------------------------------------------------------------------------
+13. SHORT PROMPT (IF YOU WANT A QUICK ONE-LINER)
+--------------------------------------------------------------------------------
+"Read /sdcard/Download/Stickers/MASTER_AUTOMATION_FINAL_SPEC_AND_PROMPT_Phase1to10.txt completely and also analyze the reference APK at /data/user/0/ai.antigem/files/home/.antigem/uploads/76b122316d41479b/Automate_1.53.2com.llamalab.automate.apk with apktool/aapt. Build ONE Android Studio/Kotlin project named MASTER AUTOMATION (new package id, graphite-dark premium UI, Hindi+English) that merges the auto-clicker/swipe core, visual workflow studio, 16-category/418-block catalog with 104 expression functions, flow+fiber engine, Shizuku/Root capability modes, diagnostics, smart OCR/AI assistant, scheduling, debugging, dashboard/templates/plugins/privacy, and all system integrations described there. Follow Phase 1 to Phase 10 in order, write a completion report after each, run real tests, and deliver source + APK + all docs. Never show the old names Anmol Automation / Master Roshan / Automate as the brand."
+
+--------------------------------------------------------------------------------
+14. APPENDIX - VERIFIED COUNTS AND COMMANDS
+--------------------------------------------------------------------------------
+Counts verified from the two sources:
+  Reference APK entries .... 3,651
+  Resource files ........... 2,965
+  Asset files .............. 580
+  Smali classes ............ 1,282
+  Base strings ............. 7,133
+  Activities/Services/Receivers/Providers ... 94 / 40 / 17 / 4
+  Permissions .............. 114
+  Block categories ......... 16
+  Documented blocks ........ 418 (420 title strings)
+  Expression functions ..... 104
+  Help pages ............... 421 block + 104 function + 22 layout
+  Phases in this plan ...... 10
+
+Commands used for the APK analysis:
+  aapt dump badging <APK>
+  aapt dump resources <APK>
+  unzip -l <APK>
+  apktool d -f -o decoded <APK>
+  keytool -printcert -file original/META-INF/YOUAREFINISHED.RSA
+
+Derived analysis files:
+  /data/user/0/ai.antigem/files/usr/tmp/apk_analysis/badging.txt
+  /data/user/0/ai.antigem/files/usr/tmp/apk_analysis/filelist.txt
+  /data/user/0/ai.antigem/files/usr/tmp/apk_analysis/docs1.txt
+  /data/user/0/ai.antigem/files/usr/tmp/apk_analysis/docs2.txt
+  /data/user/0/ai.antigem/files/home/decoded/   (full decoded reference APK)
+
+END OF DOCUMENT - MASTER AUTOMATION - PHASE 1 TO 10
+================================================================================
+================================================================================
+SUPER MASTER EXTENSION - "EVERYTHING + ALL ANIMATIONS" MODE
+================================================================================
+This extension is added on top of the complete 10-phase specification above.
+It does NOT replace it. The base spec remains the source of truth for the app
+name, architecture, safety rules, 10 phases, block catalog, expression engine
+and documentation. This extension upgrades it into a SUPER MASTER build.
+
+--------------------------------------------------------------------------------
+16. SUPER MASTER VISION - THE AMAZING, UNIQUE APP
+--------------------------------------------------------------------------------
+Goal: Make "Master Automation" feel like a living, cinematic automation
+studio - not a boring tool. Every interaction should have meaning, motion and
+personality, while remaining fast, safe, accessible and user-controlled.
+
+"Dangerous animations" is interpreted as HIGH-IMPACT, CINEMATIC, HEAD-TURNING
+motion design - glitch bursts, shockwaves, comet trails, particle storms,
+morphs, 3D depth, radar sweeps - NEVER as harmful code, never as seizure-
+inducing flashes, never as deception. All heavy effects must be optional,
+user-toggleable and automatically reduced on low battery, low-end devices or
+when Android "Reduce motion" is enabled.
+
+16.1 NAMING (still non-negotiable)
+  Final app name: MASTER AUTOMATION. Subtitle: Advanced Android Automation
+  Platform. New applicationId: com.masterautomation.app. Forbidden as brand:
+  Anmol Auto Clicker, Anmol Automation, Master Roshan, Automate.
+
+16.2 THE "EVERYTHING" APPLICATION MODULE LIST
+  The super build must contain every module below, working together in ONE app:
+
+  BASE AUTOMATION MODULES
+  1. Auto clicker (single/multi point), coordinate picker, markers, timing.
+  2. Swipe/gesture engine, paths, preview, combined click+swipe.
+  3. Profiles, categories, history, templates, import/export.
+  4. Visual Automation Studio: flowchart editor, 16 categories, 418 blocks,
+     104 expression functions, variables, loops, conditions, custom blocks.
+  5. Flow + fiber engine: cooperative runtime, Proceed semantics, forking,
+     subroutines, failure catch, persistence, boot resume.
+  6. Expression engine with interpolation and all functions.
+  7. Safety Guard: duration/action/repeat/loop/retry/wait limits, validation,
+     Emergency Stop.
+  8. Standard / Shizuku / Root capability modes, capability matrix.
+  9. Diagnostics Center and health monitor.
+  10. Smart intelligence: AI assistant, OCR, visual recognition, adaptive
+      calibration, suggestions, recorder, timeline, version control, compare,
+      dependency manager.
+  11. Advanced control: multi-workflow manager, queue, scheduling, battery/
+      network/orientation awareness, debugger, replay, recovery, profiler.
+  12. Ecosystem: dashboard, shortcuts, command palette, templates, plugins,
+      privacy center, compatibility lab, community, billing.
+  13. System integrations: accessibility, notification listener, 9 tiles,
+      widget, dream, wallpaper, IME, voice, call screening, accounts, FCM,
+      ML Kit, content provider, .flo/PNG/PDF export, local HTML help.
+
+  CROSS-PLACE / "ONE PLACE TO ANOTHER" MODULES (explicitly requested)
+  14. RELAY ENGINE - any event can be announced or handed off to any
+      destination: notification, quick tile, widget, toast, clipboard,
+      another screen, another app via share sheet, SMS/e-mail/webhook (with
+      consent), local-network paired device, QR/NFC paired device, community
+      upload, or another workflow. Show a visual "relay route" on screen.
+  15. DEEP LINK & HANDOFF HUB - every flow/profile can be opened from a URL,
+      home-screen shortcut, notification action, widget tap, QR scan, NFC tag,
+      voice command, or another app; state travels with it.
+  16. GEO / PLACE TRIGGERS - "from one place to another": geofences, Wi-Fi
+      networks, cell towers, time windows and orientation changes as triggers;
+      animated map/route preview; arrival/departure transitions.
+  17. ADMISSION / ENTRY FLOWS - cinematic first-run tour, permission wizard
+      with explanation cards, profile import, Premium unlock ceremony,
+      recovery/safe-mode entry, language/theme chooser.
+
+16.3 THE COMPLETE ANIMATION SYSTEM (ALL ANIMATIONS TO INCLUDE)
+  A. LAUNCH & IDENTITY
+     - Cinematic splash: logo letters assemble from particles, lens flare,
+       staggered reveal, morph into dashboard.
+     - App icon "pop" on install/update; badge count spring.
+
+  B. NAVIGATION & SHELL
+     - Shared-element transitions between list, editor, details, settings.
+     - Parallax drawer with layered depth and spring-open.
+     - Container transform for cards -> full screen.
+     - Elastic overscroll, spring headers, sticky-card morph.
+     - 3D page flip for Help pages, page-curl for tutorials.
+     - Bottom-sheet spring with blur backdrop; dialog scale+fade.
+     - Toolbar icon morph (search -> close, play -> pause, edit -> save).
+
+  C. FLOWCHART EDITOR (SIGNATURE MOTION)
+     - Block cards: spring-in on add, implode/ash on delete, pop on duplicate.
+     - Snap magnetism when dragging near connector dots; rubber-band drag.
+     - Connector paths: animated flowing dashes + gradient energy sweep.
+     - LIVE FIBER COMET: a glowing comet travels the active path in real time;
+       trail length and color reflect state (green OK, amber wait, red error).
+     - Active block spotlight + breathing glow; selection halo.
+     - Zoom warp with grid pulse; fit-view camera glide.
+     - Validation: shake + red pulse on invalid connection; green ripple on fix.
+     - Undo/redo rewind effect (ghost cards flying back).
+
+  D. EXECUTION THEATER
+     - Step flash on each executed block; success particle burst.
+     - Failure glitch (RGB split + shake) and red shockwave ring.
+     - Wait state: pulsing halo and slow orbiting dots.
+     - Timeline scrub with warp/rewind smear; frame ghosting in replay.
+     - Breakpoint pulse; variable value morph (old -> new number roll).
+
+  E. CLICKER / SWIPE MOTION
+     - Tap point crosshair lock-on + ripple + radial countdown ring.
+     - Swipe trajectory trail with glowing comet head and fade tail.
+     - Point markers pulse; drag-to-move with spring release.
+     - Floating panel morph between compact orb and expanded console;
+       reposition with magnetic edge snapping.
+     - Emergency Stop: red shockwave + screen-edge flash + haptic burst.
+
+  F. DASHBOARD & WIDGETS
+     - Living cards with animated counters, sparklines, rotating rings,
+       gauge fill, ambient gradient drift.
+     - Card stack carousel; widget reorder with lift-and-drop physics.
+     - Health aura: dashboard border glow color reflects automation health.
+
+  G. INTELLIGENCE / VISION
+     - AI orb "thinking" animation, streaming text reveal, suggestion cards
+       flying in with stagger.
+     - OCR scan laser line, bounding-box snap, highlight sweep, confidence bar.
+     - Visual match: target box pulse, threshold slider morph.
+     - Recorder: pulsing red dot + ghost trail of recorded actions.
+
+  H. DIAGNOSTICS / SAFETY / PRIVACY
+     - Radar sweep scanning for permissions/services; checkmark stamp on pass,
+       wobble on fail.
+     - Shield lock/unlock morph for Root/Shizuku authorization.
+     - Vault-close animation and paper-shred effect for "clear data".
+     - Permission chips slide in with icon draw-on.
+
+  I. SCHEDULING / VERSION / COMPATIBILITY
+     - Clock hand sweep for next run; timeline zoom; calendar pop.
+     - Version diff: added lines glow green, removed lines fade red, changed
+       parameters morph.
+     - Compatibility radar chart grows; "Needs recalibration" wobble.
+
+  J. PLUGIN / MARKETPLACE / BILLING
+     - Template card flip preview; install progress orbit; unlock ceremony with
+       confetti burst for Premium.
+     - Plugin enable toggle morph; disable fade to grayscale.
+
+  K. SYSTEM / THEME / LANGUAGE
+     - Theme switch: graphite -> warm light luminance crossfade + icon tint
+       morph.
+     - Language switch: text crossfade/morph; layout respects RTL.
+     - Notification/quick tile micro-animations; progress ring tick.
+
+  L. SIGNATURE "WOW" SET PIECES
+     - FLOW CINEMA: play back a run as a stylized movie - camera pans, path
+       zoom, captions, slow-motion on success, glitch cut on failure.
+     - GESTURE CONSTELLATION: draw a gesture on a blank canvas; it morphs into
+       a generated flow graph with star-like nodes.
+     - SCENE PACKS: Morning / Gaming / Focus / Travel packs with full animated
+       scene transitions and ambient sound (optional).
+     - MASTERY RINGS: subtle progress rings for user skill/unlocks (cosmetic,
+       never blocks automation).
+     - EASTER EGGS: hidden gesture (e.g. draw a star) unlocks "Cinematic Mode";
+       long-press logo reveals constellation theme. Never hidden functionality
+       that affects safety or permissions.
+
+16.4 MOTION ENGINEERING RULES
+  - Use Jetpack Compose animations / MotionLayout / Lottie for vector FX;
+    keep canvas FX GPU-accelerated.
+  - Duration tokens: micro 120ms, standard 240ms, emphasis 400ms, cinematic
+    800ms. Stagger 40-60ms for lists. Spring for interactive, easing for
+    decorative.
+  - Target 60fps on Redmi 12 5G; drop to 30fps/reduced FX on low-end devices.
+  - Respect Android "Remove animations"/Reduce Motion; offer Cinematic /
+    Balanced / Off in Settings.
+  - Never let decoration block Emergency Stop or critical controls.
+  - Cap particle count, blur radius and simultaneous animated blocks.
+  - Photosensitivity safety: no repeated >3Hz full-screen flashes; provide
+    calm mode.
+  - Haptics and optional sound must be synchronized and user-controlled.
+
+16.5 HOW THE SUPER LAYER MAPS TO THE 10 PHASES (NO NEW APPS)
+  Phase 1: splash/wordmark assembly, clicker ripples + radial ring, floating
+           panel morph, Emergency Stop shockwave.
+  Phase 2: block spawn/snap/magnetism, connector flow dashes, drawer parallax.
+  Phase 3: fiber comet, step flash, success/failure FX, timeline rewind.
+  Phase 4: radar diagnostics, shield auth morph, capability stamps.
+  Phase 5: AI orb, OCR laser, visual-match pulse, recorder ghost trail.
+  Phase 6: clock sweep, debugger pulse, replay warp, profiler sparklines.
+  Phase 7: dashboard living cards, template flip, plugin orbit, vault shred.
+  Phase 8: notification/tile/widget micro-motion, theme/language morph.
+  Phase 9: full animation coverage for every block category; Flow Cinema and
+           Gesture Constellation; Scene Packs; localization-safe motion.
+  Phase 10: motion QA (frame-rate, reduced-motion, battery, photosensitivity)
+            and cinematic screenshots/video for release.
+
+16.6 SUPER MASTER MASTERY CHECKLIST ("EVERYTHING IS THERE")
+  [ ] All 13 base automation modules present.
+  [ ] Relay Engine + Deep Link Hub + Place Triggers + Admission flows present.
+  [ ] 12 animation families (A-L) implemented with settings toggles.
+  [ ] Flow Cinema, Gesture Constellation, Scene Packs, Mastery Rings present.
+  [ ] 16 categories / 418 blocks / 104 functions targeted.
+  [ ] Hindi + English, 10 phases, 10 reports, all docs, real tests.
+  [ ] Name "Master Automation" everywhere; no forbidden brand name.
+  [ ] Cinematic mode safe, accessible, performant, user-controlled.
+
+--------------------------------------------------------------------------------
+17. THE SUPER MASTER COPY-PASTE PROMPT (START TO END)
+--------------------------------------------------------------------------------
+This prompt SUPERSEDES the shorter prompts. Give it to your AI/team together
+with the two spec files. Everything between markers is one prompt.
+
+>>>>>>>>>>>>>>>>>>>>>>>>> SUPER PROMPT START >>>>>>>>>>>>>>>>>>>>>>>>>
+
+You are a senior Android/Kotlin engineer + motion designer. Build ONE complete, amazing, unique Android automation app called "Master Automation" (subtitle: Advanced Android Automation Platform; applicationId com.masterautomation.app). Work autonomously until the source, APK, animation system, all modules, tests and documentation are delivered. Use Android Studio/Gradle; Kotlin; Jetpack Compose or custom Views where a canvas is better; Material 3; MVVM/Clean Architecture; Coroutines + Flow; Room; DataStore; DI; modular Gradle.
+
+READ FIRST (authoritative inputs, do not skip):
+1. /sdcard/Download/Stickers/MASTER_AUTOMATION_FINAL_SPEC_AND_PROMPT_Phase1to10.txt
+   (the complete 10-phase base spec: product vision, graphite identity, APK
+   analysis, 10 diagrams, 16 categories/418 blocks/104 functions, 10 phases,
+   full base prompt, short prompt, acceptance criteria).
+2. /sdcard/Download/ANAMOL_AUTOMATION_COMPLETE_MASTER_SPEC.txt
+   (original 6-phase idea: clicker, swipe, studio, Shizuku/Root, intelligence,
+   monitoring, ecosystem).
+3. /data/user/0/ai.antigem/files/home/projects/AnamolAgent/Master_Automation_Analysis_and_Prompt.txt
+   (reverse-analysis of the reference APK; use as design reference only).
+4. Optional verification APK:
+   /data/user/0/ai.antigem/files/home/.antigem/uploads/76b122316d41479b/Automate_1.53.2com.llamalab.automate.apk
+   Analyze with apktool/aapt only. It is signed by "CN=youarefinished", a
+   third-party repack - DO NOT copy its trademark, logo, package id or
+   premium bypass.
+
+NAMING: Final brand is "Master Automation" everywhere. Never show "Anmol Auto
+Clicker", "Anmol Automation", "Master Roshan" or "Automate" as the brand.
+New package id com.masterautomation.app. Deliver adaptive launcher icon
+(bg/fg/monochrome) and a 400x61 dp vector wordmark reading "Master Automation"
+in heavy geometric letterforms with #FF1D1B tint behavior. Keep the Minimal
+Premium Graphite Dark identity: #17191C bg, #22262B card, #2C3137 elevated,
+#8BA99A sage, #788FA5 slate, #C49A62 amber, #B7BDC4 primary text, #858D96
+secondary, #373D44 border; Dark/Light/Follow System; Hindi+English.
+
+BUILD EVERY MODULE (ONE APP, NOT TEN):
+Auto clicker + swipe/gesture engine with coordinates, markers, ms timing,
+profiles, history; Visual Automation Studio with flowchart canvas, 16
+categories, 418 blocks, 104 expression functions, variables, loops, custom
+blocks; flow+fiber engine with Proceed semantics, fork/subroutine, failure
+catch, persistence and boot resume; Safety Guard with Emergency Stop and all
+limits; Standard/Shizuku/Root capability modes and real capability matrix;
+Diagnostics Center; AI assistant, OCR, visual recognition, adaptive
+recalibration, suggestions, recorder, timeline, version control, comparison,
+dependency manager; multi-workflow manager, queue, scheduling, battery/network/
+orientation awareness, visual debugger, replay, recovery, profiler, health
+monitor, smart errors; dashboard, shortcuts, command palette, offline template
+marketplace, plugin SDK, privacy center, compatibility lab, community, Play
+Billing v8; accessibility service, notification listener, 9 quick tiles, app
+widget, dream, live wallpaper, IME, voice, call screening, accounts, FCM, ML
+Kit, guarded content provider, .flo/PNG/PDF export, local HTML help.
+ADD THE CROSS-PLACE SYSTEM: Relay Engine (any event -> notification, tile,
+widget, toast, clipboard, share sheet, SMS/email/webhook with consent, paired
+device via QR/NFC/local network, community upload, another workflow) with a
+visible relay route; Deep Link & Handoff Hub (URL, shortcut, notification
+action, widget tap, QR, NFC, voice, other app); Geo/Place triggers (geofence,
+Wi-Fi, cell, time window, orientation) with animated route preview; Admission
+flows (cinematic first-run, permission wizard, import, Premium ceremony,
+safe-mode entry, language/theme chooser).
+
+ADD THE COMPLETE ANIMATION SYSTEM - "DANGEROUS" = HIGH-IMPACT CINEMATIC MOTION,
+SAFE AND ACCESSIBLE:
+A Launch: particle logo assembly, lens flare, staggered letters, morph to app.
+B Navigation: shared-element transitions, parallax drawer, container transform,
+  elastic overscroll, 3D flip, bottom-sheet spring, backdrop blur, icon morph.
+C Editor: block spring-in/implode, connector energy dashes, snap magnetism,
+  rubber-band drag, LIVE FIBER COMET on the active path, spotlight glow,
+  zoom warp + grid pulse, validation shake/ripple, undo rewind ghosts.
+D Execution theater: step flash, success particle burst, failure RGB-split
+  glitch + red shockwave, wait halo, timeline warp/rewind, breakpoint pulse,
+  variable number morph.
+E Clicker/swipe: crosshair lock-on, ripple, radial countdown ring, glowing
+  swipe trail, pulsing markers, floating panel orb<->console morph, Emergency
+  Stop red shockwave + haptic burst.
+F Dashboard: living counters, sparklines, rotating rings, gauge fill, ambient
+  gradient drift, card stack carousel, health aura glow.
+G Intelligence: AI thinking orb, streaming text reveal, OCR scan laser +
+  bounding-box snap + confidence bar, visual-match pulse, recorder ghost trail.
+H Diagnostics/safety/privacy: radar sweep, checkmark stamp, fail wobble,
+  shield lock morph, vault shred animation.
+I Scheduling/version/compatibility: clock hand sweep, timeline zoom, version
+  diff glow, radar chart growth.
+J Plugins/marketplace/billing: card flip, install orbit, Premium confetti,
+  toggle grayscale morph.
+K System: theme luminance crossfade, language text morph/RTL-safe, tile/widget
+  micro-motion.
+L Wow set pieces: FLOW CINEMA (play a run as a stylized movie with camera pans,
+  captions, slow-mo success, glitch cut failure), GESTURE CONSTELLATION (draw
+  a gesture -> morph into flow graph), SCENE PACKS (Morning/Gaming/Focus/
+  Travel with animated transitions + optional sound), MASTERY RINGS, hidden
+  gesture Easter egg unlocking Cinematic Mode.
+Motion rules: Compose/MotionLayout/Lottie, GPU canvas FX, duration tokens
+120/240/400/800ms, stagger 40-60ms, spring for interactive/easing for
+decorative, 60fps on Redmi 12 5G, reduced FX on low-end/low battery, respect
+Android Reduce Motion, Cinematic/Balanced/Off setting, no >3Hz full-screen
+flashes, Emergency Stop never blocked, cap particles/blur, haptics+optional
+sound synced and user-controlled.
+
+FOLLOW THE 10 PHASES from the base spec, embedding the matching motion items
+from section 16.5 of the extension into each phase. Do not create new apps;
+do not skip reports. Before each phase inspect git, read prior report, plan,
+back up; during, incremental modules + tests; after, Gradle build, tests,
+static analysis, honest report, commit.
+
+ENGINEERING & SAFETY: offline-first core; explain permissions before asking;
+visible status; all limits; stop on permission loss; no secure-screen bypass;
+no protected data without authorization; no secret recording; no password
+collection; no auto-run of imports; no silent privileged ops; least privilege;
+explicit consent for external transfer; honest about Android limits. No main-
+thread blocking, no leaks, no duplicate jobs, safe Room migrations, validated
+imports, supported/unsupported declared for every feature.
+
+DELIVER: complete Android Studio source tree, built APK, SPEC.md, BLOCKS.md,
+all 10 phase reports, final test report, known limitations, release notes,
+and a short note listing fully implemented / partial / unsupported. Run real
+unit, integration, UI, reliability, performance and motion tests (frame rate,
+reduced motion, photosensitivity, battery). Never expose secrets/signing keys.
+Confirm the app name is "Master Automation" everywhere and that the animation
+system is present, safe and toggleable. Finish with the super master result.
+
+<<<<<<<<<<<<<<<<<<<<<< SUPER PROMPT END <<<<<<<<<<<<<<<<<<<<<<
+
+--------------------------------------------------------------------------------
+18. SHORT SUPER PROMPT
+--------------------------------------------------------------------------------
+"Read /sdcard/Download/Stickers/SUPER_MASTER_AUTOMATION_PROMPT.txt fully plus /sdcard/Download/Stickers/MASTER_AUTOMATION_FINAL_SPEC_AND_PROMPT_Phase1to10.txt. Build ONE amazing Android app named MASTER AUTOMATION (new package com.masterautomation.app) with every module: clicker/swipe, 16-category/418-block/104-function visual studio, flow+fiber engine, Shizuku/Root diagnostics, AI/OCR, scheduling/debugger, dashboard/templates/plugins/privacy, all system integrations, Relay Engine + Deep Link Hub + Geo/Place triggers + Admission flows, AND the full cinematic animation system (particle splash, parallax, fiber comet, glitch/shockwave, living dashboard, AI orb, OCR laser, radar diagnostics, Flow Cinema, Gesture Constellation, Scene Packs) with safe reduced-motion toggles. Follow Phase 1-10 with reports, real tests and all docs, deliver source + APK. Never use old names as brand."
+
+================================================================================
+END OF SUPER MASTER EXTENSION - MASTER AUTOMATION - EVERYTHING + ALL ANIMATIONS
+================================================================================

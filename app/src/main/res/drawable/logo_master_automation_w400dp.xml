@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="61dp"
+    android:viewportWidth="400"
+    android:viewportHeight="61">
+    <!-- Precision diamond + crosshair node emblem -->
+    <path
+        android:fillColor="#8BA99A"
+        android:pathData="M24,8 L42,30.5 L24,53 L6,30.5 Z" />
+    <path
+        android:fillColor="#17191C"
+        android:pathData="M24,18 L34,30.5 L24,43 L14,30.5 Z" />
+    <path
+        android:fillColor="#8BA99A"
+        android:pathData="M24,25.5 L28,30.5 L24,35.5 L20,30.5 Z" />
+    <!-- Flowing fiber connector bar -->
+    <path
+        android:strokeColor="#788FA5"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M42,30.5 L54,30.5" />
+    <path
+        android:fillColor="#C49A62"
+        android:pathData="M54,27.5 A3,3 0 1,1 53.99,27.5 Z" />
+
+    <!-- Geometric crisp monogram & wordmark bars representing MASTER AUTOMATION -->
+    <!-- M -->
+    <path
+        android:strokeColor="#D8DCE1"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M68,40 L68,18 L78,31 L88,18 L88,40" />
+    <!-- A -->
+    <path
+        android:strokeColor="#D8DCE1"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M98,40 L107,18 L116,40 M101.5,33 L112.5,33" />
+    <!-- S -->
+    <path
+        android:strokeColor="#D8DCE1"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M139,21 C135,17 125,18 125,24 C125,30 140,28 140,35 C140,41 128,42 124,37" />
+    <!-- T -->
+    <path
+        android:strokeColor="#D8DCE1"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M148,19 L166,19 M157,19 L157,40" />
+    <!-- E -->
+    <path
+        android:strokeColor="#D8DCE1"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M189,19 L174,19 L174,40 L189,40 M174,29.5 L186,29.5" />
+    <!-- R -->
+    <path
+        android:strokeColor="#D8DCE1"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M198,40 L198,19 L208,19 C215,19 215,30 208,30 L198,30 M207,30 L215,40" />
+
+    <!-- Divider dot -->
+    <path
+        android:fillColor="#8BA99A"
+        android:pathData="M229,29 A2.5,2.5 0 1,1 228.99,29 Z" />
+
+    <!-- AUTO geometric glyph cluster -->
+    <path
+        android:strokeColor="#8BA99A"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M242,40 L250,19 L258,40 M245,33 L255,33" />
+    <path
+        android:strokeColor="#8BA99A"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M266,19 L266,33 C266,42 280,42 280,33 L280,19" />
+    <path
+        android:strokeColor="#8BA99A"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M289,19 L305,19 M297,19 L297,40" />
+    <path
+        android:strokeColor="#8BA99A"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M321,19 A10.5,10.5 0 1,1 320.99,19 Z" />
+    <path
+        android:strokeColor="#8BA99A"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M342,40 L342,19 L351,31 L360,19 L360,40" />
+    <path
+        android:strokeColor="#8BA99A"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M369,19 L385,19 M377,19 L377,40" />
+    <path
+        android:fillColor="#C49A62"
+        android:pathData="M391,38 A2.2,2.2 0 1,1 390.99,38 Z" />
+
+    <!-- Subtle precision baseline -->
+    <path
+        android:strokeColor="#373D44"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M68,49 L391,49" />
+    <path
+        android:strokeColor="#8BA99A"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M68,49 L142,49" />
+</vector>

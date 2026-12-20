@@ -129,6 +129,8 @@ Output: `app/build/outputs/apk/release/app-release.apk`
 
 The same setup is installed on **all repositories in this GitHub account**. It is defined once in `.github/workflows/apk-release-reusable.yml` here and called from every repo by `.github/workflows/release-apk.yml`. Non-Android repos skip safely instead of creating a release.
 
+New repositories are picked up automatically: `.github/workflows/bootstrap-repos.yml` runs every hour (and can be run manually) and adds the caller workflow plus the three signing secrets to any repo that does not have them yet.
+
 Behaviour in any repository:
 
 - Push an `.apk` file to `main` → that exact APK is published as the latest release.

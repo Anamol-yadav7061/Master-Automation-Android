@@ -1,0 +1,67 @@
+name: Bootstrap new repositories
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.BOOTSTRAP_TOKEN }}
+      OWNER: Anamol-yadav7061
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+    steps:
+      - name: Checkout central workflow definitions
+        uses: actions/checkout@v4
+
+      - name: Add release workflow and secrets to every repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          CALLER=".github/workflows/release-apk.yml"
+          CONTENT=$(base64 -w0 "$CALLER")
+
+          while IFS=$'\t' read -r repo branch; do
+            if [ -z "$repo" ]; then
+              continue
+            fi
+            full="$OWNER/$repo"
+            if [ -z "$branch" ]; then
+              echo "$full: no default branch yet, skipping"
+              continue
+            fi
+
+            names=$(gh secret list --repo "$full" --json name --jq '.[].name' 2>/dev/null || true)
+            for s in KEYSTORE_BASE64 STORE_PASSWORD KEY_PASSWORD; do
+              if ! printf '%s\n' "$names" | grep -qx "$s"; then
+                case "$s" in
+                  KEYSTORE_BASE64) value="$KEYSTORE_BASE64" ;;
+                  STORE_PASSWORD)  value="$STORE_PASSWORD" ;;
+                  KEY_PASSWORD)    value="$KEY_PASSWORD" ;;
+                esac
+                printf '%s' "$value" | gh secret set "$s" --repo "$full" > /dev/null
+                echo "$full: added secret $s"
+              fi
+            done
+
+            if gh api "repos/$full/contents/$CALLER?ref=$branch" --jq '.sha' > /dev/null 2>&1; then
+              echo "$full: release workflow already present"
+              continue
+            fi
+
+            payload=$(python3 -c 'import json, sys; content, branch = sys.argv[1:3]; print(json.dumps({"message": "Add account-wide APK build and release workflow", "content": content, "branch": branch}))' "$CONTENT" "$branch")
+            if gh api --method PUT "repos/$full/contents/$CALLER" --input - <<< "$payload" --jq '.content.name' > /dev/null 2>&1; then
+              echo "$full: added release workflow"
+            else
+              echo "$full: could not add workflow (empty repo or permission issue)"
+            fi
+          done < <(gh repo list "$OWNER" --limit 100 --json name,defaultBranchRef --jq '.[] | [.name, (.defaultBranchRef.name // "")] | @tsv')
+
+          echo "Bootstrap scan complete"

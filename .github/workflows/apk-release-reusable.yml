@@ -43,7 +43,8 @@ jobs:
           set -euo pipefail
           APK=$(git show --pretty=format: --name-only --diff-filter=A HEAD | grep -Ei '\.apk$' | head -n 1 || true)
           ANDROID=no
-          if [ -f ./gradlew ] && grep -Rqs --include='build.gradle' --include='build.gradle.kts' 'com.android.application' . ; then
+          MANIFEST=$(find . -path '*/src/main/AndroidManifest.xml' -print -quit 2>/dev/null || true)
+          if [ -f ./gradlew ] && [ -n "$MANIFEST" ]; then
             ANDROID=yes
           fi
           if [ -n "$APK" ]; then

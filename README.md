@@ -125,6 +125,22 @@ Output: `app/build/outputs/apk/release/app-release.apk`
 - No client-side Gemini API key is required or packaged. Firebase AI Logic uses App Check attestation.
 - Offline automation does not need Firebase at all.
 
+## Automated releases (one command)
+
+The workflow in `.github/workflows/release-apk.yml` publishes a new GitHub Release automatically:
+
+- Push an `.apk` file to `main` → that exact APK is published as the latest release.
+- Push any other file to `main` → the app is built from source, signed with the release key, and published as the latest release.
+- Run it manually with one command:
+
+```bash
+gh workflow run release-apk.yml --repo Anamol-yadav7061/Master-Automation-Android
+```
+
+You can also open **Actions → Build and Release APK → Run workflow** in GitHub.
+
+Every run creates a unique tag `v1.0.<run number>` and marks that release as **Latest**. Signing material is stored only in repository secrets (`KEYSTORE_BASE64`, `STORE_PASSWORD`, `KEY_PASSWORD`) and is never committed.
+
 ---
 
 ## Privacy and safety

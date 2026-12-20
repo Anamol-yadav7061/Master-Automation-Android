@@ -127,7 +127,9 @@ Output: `app/build/outputs/apk/release/app-release.apk`
 
 ## Automated releases (one command)
 
-The workflow in `.github/workflows/release-apk.yml` publishes a new GitHub Release automatically:
+The same setup is installed on **all repositories in this GitHub account**. It is defined once in `.github/workflows/apk-release-reusable.yml` here and called from every repo by `.github/workflows/release-apk.yml`. Non-Android repos skip safely instead of creating a release.
+
+Behaviour in any repository:
 
 - Push an `.apk` file to `main` → that exact APK is published as the latest release.
 - Push any other file to `main` → the app is built from source, signed with the release key, and published as the latest release.

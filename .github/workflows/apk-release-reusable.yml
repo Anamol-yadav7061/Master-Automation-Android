@@ -1,0 +1,143 @@
+name: Reusable APK build and release
+
+on:
+  workflow_call:
+    inputs:
+      note:
+        description: 'Optional release note'
+        type: string
+        required: false
+        default: ''
+    secrets:
+      KEYSTORE_BASE64:
+        required: false
+      STORE_PASSWORD:
+        required: false
+      KEY_PASSWORD:
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-release-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Decide what to release
+        id: mode
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=$(git show --pretty=format: --name-only --diff-filter=A HEAD | grep -Ei '\.apk$' | head -n 1 || true)
+          ANDROID=no
+          if [ -f ./gradlew ] && grep -Rqs --include='build.gradle' --include='build.gradle.kts' 'com.android.application' . ; then
+            ANDROID=yes
+          fi
+          if [ -n "$APK" ]; then
+            echo "mode=upload" >> "$GITHUB_OUTPUT"
+            echo "apk_path=$APK" >> "$GITHUB_OUTPUT"
+            echo "Uploaded APK: $APK"
+          elif [ "$ANDROID" = "yes" ]; then
+            echo "mode=build" >> "$GITHUB_OUTPUT"
+            echo "Android project found: building from source."
+          else
+            echo "mode=skip" >> "$GITHUB_OUTPUT"
+            echo "No APK and no Android app project: nothing to release."
+          fi
+
+      - name: Publish uploaded APK as-is
+        if: steps.mode.outputs.mode == 'upload'
+        shell: bash
+        env:
+          APK_PATH: ${{ steps.mode.outputs.apk_path }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/release"
+          test -s "$APK_PATH"
+          cp "$APK_PATH" "$RUNNER_TEMP/release/Master-Automation-v${{ github.run_number }}.apk"
+          ls -lh "$RUNNER_TEMP/release"
+
+      - name: Set up JDK 21
+        if: steps.mode.outputs.mode == 'build'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install required SDK packages
+        if: steps.mode.outputs.mode == 'build'
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDKMGR=$(find "$ANDROID_HOME/cmdline-tools" -maxdepth 3 -type f -name sdkmanager 2>/dev/null | head -n 1)
+          if [ -z "$SDKMGR" ]; then
+            SDKMGR=$(command -v sdkmanager)
+          fi
+          echo "Using sdkmanager: $SDKMGR"
+          yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+          "$SDKMGR" "platforms;android-37.0" "build-tools;36.0.0"
+
+      - name: Decode release keystore
+        if: steps.mode.outputs.mode == 'build'
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE_BASE64}" ]; then
+            echo "::error::KEYSTORE_BASE64 secret is missing in this repository."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/master-automation-release.jks"
+          test -s "$RUNNER_TEMP/master-automation-release.jks"
+
+      - name: Build signed release APK
+        if: steps.mode.outputs.mode == 'build'
+        shell: bash
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/master-automation-release.jks
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          chmod +x ./gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+          APK=app/build/outputs/apk/release/app-release.apk
+          test -s "$APK"
+          mkdir -p "$RUNNER_TEMP/release"
+          cp "$APK" "$RUNNER_TEMP/release/Master-Automation-v${{ github.run_number }}.apk"
+          ls -lh "$RUNNER_TEMP/release"
+
+      - name: Publish as latest GitHub Release
+        if: steps.mode.outputs.mode != 'skip'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Master Automation v1.0.${{ github.run_number }}
+          make_latest: true
+          generate_release_notes: true
+          files: ${{ runner.temp }}/release/*.apk
+          body: |
+            **MASTER AUTOMATION** — latest automated release.
+
+            Repository: `${{ github.repository }}`
+            Source: ${{ steps.mode.outputs.mode == 'upload' && 'APK file uploaded to this repository (published as-is).' || 'Built from repository source with Gradle and signed with the release key.' }}
+
+            Manual note: ${{ inputs.note || '—' }}
+
+            Package: `com.aistudio.anamolautoclicker.krmtxp`
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

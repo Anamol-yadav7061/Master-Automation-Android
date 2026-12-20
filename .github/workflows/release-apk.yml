@@ -86,7 +86,7 @@ jobs:
           fi
           echo "Using sdkmanager: $SDKMGR"
           yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
-          "$SDKMGR" "platforms;android-37" "build-tools;36.0.0"
+          "$SDKMGR" "platforms;android-37.0" "build-tools;36.0.0"
 
       - name: Decode release keystore
         if: steps.mode.outputs.mode == 'build'
